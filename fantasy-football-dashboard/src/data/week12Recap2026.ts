@@ -9,44 +9,44 @@ export const team = (id: number) => teams.find(t => t.id === id)!;
 export const standings = [...teams].sort((a,b) => b.wins - a.wins || b.ties - a.ties || b.pf - a.pf);
 export const wildcard = standings.slice(5).sort((a,b) => b.pf - a.pf);
 export const mickey = isFinal ? [...teams].filter(t => t.points > teams.find(o => o.matchupId === t.matchupId && o.id !== t.id)!.points).sort((a,b) => a.points - b.points)[0] : undefined;
-export const ranked = [1,12,7,6,4,5,3,9,10,2,11,8];
+export const ranked = [1,12,7,3,10,6,5,4,11,8,9,2];
 export const outlooks: Record<number, string> = {
-  1: 'Gibbs gives Jahmyrica the biggest single-player ceiling on the board. The bye race runs through Abhiram and Pranav P; Week 14 takes Javonte Williams and Jeremiyah Love out of the lineup pool.',
-  12: 'DeVonta Smith and CeeDee Lamb gave the Koopa Troopa a Thanksgiving head start. The Week 13 edge is facing a thin Ankith backfield, but Tyler Warren sits then and Lamb sits in Week 14.',
-  7: 'McCaffrey and Kittle can erase a lot of runway. The next two opponents are Sahil and Anudeep, and missing Zay Flowers in Week 13 makes the first game less comfortable.',
-  6: 'Dak and company are fighting on the points side of the bracket. Garrett Wilson and Derrick Henry sit in Week 13; Dak and George Pickens then sit in Week 14. Check the depth chart before printing the boarding passes.',
-  4: 'The bank has the inside track to a record seed entering Week 12, but both starting RBs are on bye against Pranav J. Colston Loveland’s Thanksgiving knee exit makes tight end another spot to check.',
-  5: 'Kyren put up 16.50 before Thanksgiving even started. The points wildcard is the clearest playoff route, and Week 14 against GarVeen might matter every bit as much for consolation seeding.',
-  3: 'Bijan and a 7–4 starting record keep the Garden in the race. The Week 13 menu is missing all three rostered tight ends from the Raiders and Jets, plus Adonai Mitchell.',
-  9: 'Mahomes and Cook ordinarily give Aditya two strong anchors, but their Thanksgiving lines went in opposite directions. Week 13’s clean bye sheet is helpful; Week 14 brings another wildcard contender in Sahil.',
-  10: 'McBride is the linchpin. The path runs through Aditya now, then Anudeep, then a Week 14 Garden matchup without McBride. That is stiff opposition with very little room for a quiet Sunday.',
-  2: 'Rome Odunze supplied the early spark. Abhishek has no rostered Week 13 or 14 bye players at the snapshot, a useful edge against Roshik and then Ankith.',
-  11: 'Corum and St. Brown gave GarVeen real Thanksgiving points. Losing Taylor for the Week 13 Sahit matchup makes that direct fight more difficult; Week 14 against Taaha offers another chance to escape the bottom two.',
-  8: 'Sahit’s path out of the basement runs through other teams in the same fight. Week 13 also takes away Anthony Richardson and Spencer Shrader, so a quarterback and kicker need checking.',
+  1: "Week 12’s 212.44 was the league high. Anudeep leads Pranav J by 22.66 PF; one more win locks a bye. Gibbs can carry a week, but Javonte Williams is off in Week 14.",
+  12: "The league’s second-highest score of the week kept Pranav J level at 10–2. One more win locks a bye. He sees Ankith without both starting backs, then gets Sahit without CeeDee Lamb.",
+  7: "At 7–5, Pranav P still has the third-most PF and would lead the current wildcard pool if he fell out of the top five. That’s a cushion, not a clinch. Week 14 against Anudeep is the tougher test.",
+  3: "Bijan and Olave have the Garden at 8–4 with a shot at nine against Abhishek. The Week 13 problem: not one of its three tight ends is available. Week 14 against Abhiram could settle a record seed.",
+  10: "Bucky Irving turned Monday into a 7–5 landing. The Buckster starts fifth, just 21.70 PF behind Ankith, so another low-scoring win won’t necessarily protect the tiebreak. It gets Anudeep next and loses McBride in Week 14.",
+  6: "Sahil leads today’s wildcard pool, just 7.10 PF ahead of Taaha. Henry and Garrett Wilson sit in Week 13, then Dak and Pickens sit in Week 14. He needs points even if the head-to-heads break the wrong way.",
+  5: "Taaha put up 121.22 in a loss and is still within a single decent drive of the wildcard lead. The next two games matter on points; beating GarVeen also helps him climb out of the bottom two.",
+  4: "Ankith is 56.76 PF off the current wildcard lead. Win both to get to 8–6 and hope Roshik, Pranav P or Abhiram falls short of nine; any 8–6 tie still comes down to points. Hall and Jeanty are both off against Pranav J.",
+  11: "Taylor and Corum helped GarVeen escape the bottom two for now. It gets two direct chances to stay clear, against Sahit and Taaha, but Taylor sits for the first one.",
+  8: "The Week 12 win kept Sahit within reach of five wins. GarVeen is the first team to catch, and a Week 13 win ties them on record. Sahit still trails by 163.70 PF, so a win alone won’t settle it.",
+  9: "The 77.86 was the week’s low. Aditya has no rostered byes either week, but a 6–6 team with 1,349.72 PF needs two wins and help at the cutoff.",
+  2: "Rome Odunze gave Abhishek a 27.20 lifeline; nobody else got to 15. There are no rostered byes in the last two weeks, but the schedule runs through two teams chasing top-five spots.",
 };
 export const cards = [
-  {title:'DeVonta takes the parade route', x:'DeVonta Smith', lead:'Pranav J opened the Pranav Bowl with Smith’s 49.00, Swift’s 29.20 and Lamb’s 22.40. That trio alone hit triple digits. Pranav P still has McCaffrey, Kittle and most of the lineup to play.', low:'Brandon Aubrey put up 8.90. A perfectly respectable shift for a kicker, a deeply unreasonable assignment for an entire Thanksgiving offense.'},
-  {title:'The Garden is still taking orders', x:'Kyren Williams', lead:'Kyren Williams and Christian Watson canceled each other out at 16.50 apiece. Taaha’s early edge came from getting more points elsewhere, with Bijan and JSN both still to come.', low:'The Packers D/ST brought Taaha 3.00. The defense’s contribution to Burden of Proof was mostly a request for an extension.'},
-  {title:'Gibbs brought the whole carving knife', x:'Jahmyr Gibbs', lead:'Gibbs went for 53.70 with three rushing touchdowns. Javonte’s 35.30 made it 89.00 from Anudeep’s starting RBs alone. Dak Prescott and Emmett Johnson countered with 45.14 combined for Sahil.', low:'Matthew Golden finished at 4.90. On a board with 53.70 next to Gibbs, the Golden hour was closer to a commercial break.'},
-  {title:'Corum and Odunze trade fireworks', x:'Blake Corum', lead:'Blake Corum (30.50) and Amon-Ra St. Brown (23.60) started GarVeen strong. Rome Odunze answered with 27.20 and both late Chicago touchdowns. This one has lower-table consequences and a lot of football left.', low:'Josh Allen’s 3.54 and Rashee Rice’s 3.90 gave both sides something to complain about. The Allen–Rice takeaway: the two combined for less than one ordinary flex shift.'},
-  {title:'The trade receipts are on the desk', x:'Caleb Williams', lead:'Caleb Williams posted 24.30, but the live gap is only 2.50. The November trade put Colston Loveland on Ankith’s side and Tucker Kraft across the aisle; Kraft scored 3.40 and Loveland left with a knee injury.', low:'Saquon Barkley’s 0.70 came in an injury-shortened outing. Sleeper has Loveland at −0.50. Neither side got what it ordered from its Thanksgiving marquee names.'},
-  {title:'Cook clocks in; the kitchen waits', x:'James Cook III', lead:'James Cook III supplied 21.50 for Aditya. Jameson Williams put up 14.00 for Abhiram, who still has most of his starters pending. Both entered 6–5: the winner gets real breathing room.', low:'Patrick Mahomes scored 5.16 and Dallas Goedert scored 1.90. Cook carried the first serving; the rest of the kitchen owes him a shift.'},
+  {"title": "Chuba hits the gas. DeVonta has the keys.", "x": "DeVonta Smith", "lead": "Pranav J’s Thanksgiving trio of DeVonta Smith, D’Andre Swift and CeeDee Lamb banked 100.60. Chuba Hubbard hit back Monday with 46.00, but even 198 rushing yards and three touchdowns couldn’t wipe out that head start. Pranav J stays tied for first at 10–2.", "low": "Ladd McConkey’s 5.80 was a Ladd-sized cameo next to Hubbard’s 46.00. The comeback needed a co-pilot."},
+  {"title": "The Garden serves up a three-course win", "x": "Bijan Robinson", "lead": "JSN dropped 30.30 for Taaha. Roshik answered with Bijan Robinson’s 28.30, Chris Olave’s 21.90 and Michael Mayer’s 18.30. The Garden clears 150 and takes a one-game lead over the 7–5 crowd.", "low": "The Packers D/ST put up 3.00. The Green Bay defense was Exhibit A in Burden of Proof’s case for more points."},
+  {"title": "Gibbs carves up the league", "x": "Jahmyr Gibbs", "lead": "Jahmyr Gibbs and Javonte Williams delivered 89.00 from two RB slots. Dak Prescott and Emmett Johnson answered with 45.14 for Sahil, but Anudeep still took the week’s top score at 212.44, even with Jalen Coker’s 30.20 on the bench.", "low": "Matthew Golden checked in at 4.90. Anudeep got a gold medal from Gibbs and a participation ribbon from Golden."},
+  {"title": "Taylor keeps GarVeen out of the basement", "x": "Jonathan Taylor", "lead": "Jonathan Taylor (34.90), Blake Corum (30.50) and Amon-Ra St. Brown (23.60) supplied 89.00 for GarVeen. Odunze’s 27.20 gave Abhishek a puncher’s chance, but GarVeen won by 39.92 and moved ahead of him on points.", "low": "Josh Allen at 3.54 and Rashee Rice at 3.90 combined for 7.44. Allen threw the dinner party; Rice showed up as a side dish."},
+  {"title": "Rodriguez makes the goal line his address", "x": "Chris Rodriguez Jr.", "lead": "Sahit replaced Bhayshul Tuten with Chris Rodriguez Jr. and cashed in three one-yard touchdowns for 21.80. Emeka Egbuka added 20.40 on Monday. Ankith got 24.30 from Caleb Williams, but Sahit won by 31.72 and Ankith slipped out of the top five.", "low": "Breece Hall (2.30) and Ja’Marr Chase (2.50) put 4.80 into the bank. Rhamondre Stevenson left 43.00 on the bench; that’s a liquidity problem."},
+  {"title": "Bucky breaks away. Cook runs out of help.", "x": "Bucky Irving", "lead": "Bucky Irving’s 69-yard touchdown was the highlight of his 32.20 Monday, and Abhiram took the 7–5 side of the bubble. Aditya got 21.50 from James Cook III, but nobody else broke 20.", "low": "Patrick Mahomes (5.16) and Xavier Worthy (0.00) put up 5.16 together. Cook opened the kitchen and the Chiefs forgot to clock in."},
 ];
 export const previews13 = [
-  {title:'★ The Jet vs. the scoring heavyweight', note:'Sahil loses Henry and Garrett Wilson; Pranav P loses Flowers. McCaffrey and Kittle give Pranav P the deeper foundation.', pick:7},
-  {title:'The Garden’s tight-end checkout', note:'Bowers, Mayer and Mason Taylor all sit for Roshik; Abhishek has no rostered bye players. Bijan and Olave still give the Garden a narrow edge.', pick:3},
-  {title:'★ Two backs short against the Koopa Troopa', note:'Hall and Jeanty both sit for Ankith; Tyler Warren sits for Pranav J, who already has Chig Okonkwo. Watch Loveland’s status and the RB waiver wire.', pick:12},
-  {title:'★ Points wildcard meets the record bubble', note:'Mark Andrews sits for Taaha. Aditya has no rostered byes, with Mahomes, Cook and Collins providing the cleaner setup.', pick:9},
-  {title:'★ A bye contender tests the bubble', note:'Anudeep has no rostered byes. Abhiram’s bye loss is depth QB Fernando Mendoza; McBride is available to anchor the upset bid.', pick:1},
-  {title:'★ The Toilet Bowl’s head-to-head swing', note:'GarVeen loses Jonathan Taylor; Sahit loses Richardson and Shrader. Allen and St. Brown are a sturdier starting point if healthy.', pick:11},
+  {title:'★ The Jet vs. the scoring heavyweight', note:'Sahil loses Henry, Garrett Wilson and Jets D/ST; Pranav P loses Flowers and his backup QB Lamar Jackson. McCaffrey and Kittle give Pranav P the edge.', pick:7},
+  {title:'★ The Garden’s tight-end checkout', note:'Bowers, Mayer and Mason Taylor all sit for Roshik; Abhishek has no rostered bye players. Bijan and Olave still give the Garden a narrow edge.', pick:3},
+  {title:'★ Two backs short against the Koopa Troopa', note:'Hall and Jeanty both sit for Ankith; Tyler Warren sits for Pranav J, who already has Chig Okonkwo. At 6–6, Ankith needs the upset to keep 8–6 in play. Loveland is week-to-week, so tight end may be another vacancy.', pick:12},
+  {title:'★ Points wildcard meets the record bubble', note:'Mark Andrews and Omar Cooper Jr. sit for Taaha. Aditya has no rostered byes, with Mahomes, Cook and Collins providing the cleaner setup.', pick:9},
+  {title:'★ A bye contender tests the bubble', note:'Anudeep has no rostered byes and clinches a playoff bye with a win. Abhiram loses depth RB Mike Washington Jr. but has McBride for the upset bid.', pick:1},
+  {title:'★ The Toilet Bowl’s head-to-head swing', note:'GarVeen loses Jonathan Taylor and Justice Hill; Sahit loses Richardson and Shrader. GarVeen has the higher scoring floor here; Sahit needs the win to draw level on record.', pick:11},
 ];
 export const previews14 = [
-  {note:'Anudeep loses Javonte and Love; Pranav P loses Aubrey. Gibbs versus McCaffrey is the draw.',critical:true,pick:1},
-  {note:'Taaha loses Bam Knight; GarVeen has no rostered byes. This is a direct bottom-two game.',critical:true,pick:5},
+  {note:'Anudeep loses Javonte and Love; Pranav P loses Aubrey and Ryan Flournoy. Gibbs versus McCaffrey is the draw; this could decide a bye or a top-five berth.',critical:true,pick:1},
+  {note:'Taaha loses Bam Knight; GarVeen has no rostered byes. A direct bottom-two game, and Taaha needs every point to keep up with Sahil.',critical:true,pick:5},
   {note:'Sahit loses Michael Wilson; Pranav J loses Lamb. Pranav J still has the deeper scoring core.',critical:false,pick:12},
-  {note:'Abhiram loses McBride; Roshik loses Dallas D/ST. Both can still be playing for a record spot.',critical:true,pick:10},
-  {note:'Sahil loses Dak, Pickens and Allgeier; Aditya has no rostered byes. Sahil’s pick leans on his remaining scoring ceiling and is the shakiest on the card.',critical:true,pick:6},
-  {note:'Neither side has rostered byes. Hall and Jeanty return for Ankith; Abhishek has the depth to make it a fight.',critical:true,pick:4},
+  {note:'Abhiram loses McBride; Roshik loses Dallas D/ST. Both can still be playing for a record spot. Bijan and Olave give Roshik the edge without McBride across the field.',critical:true,pick:3},
+  {note:'Sahil loses Dak, Pickens and Allgeier; Aditya has no rostered byes. Mahomes, Cook and Collins give Aditya the edge. Sahil still needs every point for the wildcard.',critical:true,pick:9},
+  {note:'Neither side has rostered byes. Hall and Jeanty return for Ankith, who may need both a win and a big score. Abhishek can still move clear of the bottom two.',critical:true,pick:4},
 ];
 export const projected = (() => {
   const records = teams.map(t => ({ ...t }));

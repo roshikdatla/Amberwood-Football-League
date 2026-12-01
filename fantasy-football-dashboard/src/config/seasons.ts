@@ -31,7 +31,7 @@ export const seasons: Record<SeasonKey, SeasonConfig> = {
     status: 'active',
     newsletterBasePath: '/newsletters',
     latestNewsletterPath: '/newsletters/week12-recap',
-    latestNewsletterLabel: 'Week 12 Thanksgiving Edition',
+    latestNewsletterLabel: 'Week 12 Final Recap',
     isLeagueIdConfigured: Boolean(configuredActiveLeagueId || defaultActiveLeagueId),
   },
   '2025': {

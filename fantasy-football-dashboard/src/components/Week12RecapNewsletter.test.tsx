@@ -12,13 +12,18 @@ test('shows six matchup updates, critical games and a complete standings predict
   expect(screen.getByText('Amberwood AI’s Prediction')).toBeInTheDocument();
   expect(container.querySelectorAll('.afl-prediction li')).toHaveLength(12);
   expect(container.querySelectorAll('.afl-critical').length).toBeGreaterThan(0);
-  if (!isFinal) {
-    expect(screen.getAllByText('In progress')).toHaveLength(6);
-    expect(mickey).toBeUndefined();
-  }
+  expect(isFinal).toBe(true);
+  expect(screen.getAllByText('Final', { exact: true })).toHaveLength(6);
+  expect(screen.queryByText('Scores in progress')).not.toBeInTheDocument();
+  expect(screen.getByText(/3–8 all-play/)).toHaveTextContent('121.78');
+  expect(screen.getByText('Abhiram · 112.56 pts')).toBeInTheDocument();
+  expect(mickey?.id).toBe(10);
+  expect(screen.getByText('Chuba hits the gas. DeVonta has the keys.')).toBeInTheDocument();
 });
 test('league snapshots and projected season records reconcile', () => {
   expect(teams).toHaveLength(12);
+  expect(teams.every(t => t.wins + t.losses + t.ties === 12)).toBe(true);
+  expect(issue.nflTeamsFinal).toHaveLength(32);
   expect(projected.every(t => t.wins + t.losses + t.ties === 14)).toBe(true);
   expect(projected.reduce((n,t) => n+t.wins-t.losses,0)).toBe(0);
   Object.values(issue.fixtures).forEach(games => expect(new Set(games.flat())).toHaveProperty('size',12));
