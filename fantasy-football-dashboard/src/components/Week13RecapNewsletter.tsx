@@ -2,6 +2,7 @@ import React, {useState} from 'react';
 import { forecast, guide, issue, median, mickey, mickeyNote, pairs, previews, recaps, record, score, standings, team, wildcard } from '../data/week13Recap2026';
 import tradeLedger from '../data/week13Trades2026.json';
 import allPointsLedger from '../data/week13TradesAllPoints2026.json';
+import faabLedger from '../data/week13TradesFaabPoints2026.json';
 import './Week1RecapNewsletter.css';
 import './Week3RecapNewsletter.css';
 import './Week13RecapNewsletter.css';
@@ -14,23 +15,42 @@ const dateUTC = new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',tim
 const tradeDate = (iso:string)=>dateUTC.format(new Date(iso));
 const delta = (v:number)=>v === 0 ? '0.00' : `${v > 0 ? '+' : '−'}${score(Math.abs(v))}`;
 const biggest = [2,0,1,3,4,5];
-type TradeMode = 'all' | 'starts';
+type TradeMode = 'all' | 'starts' | 'faab';
+type FaabMatch = {amount:number; claim:{id:string;name:string;bid:number;points:number;date:string}|null};
+type Trade = typeof tradeLedger.trades[number];
+type TradeBoard = {standings:typeof tradeLedger.teams;deals:{trade:Trade;impact:number}[]};
+const roundPoints = (v:number) => Math.round(v*100)/100;
 const allSides: Record<string, Record<string, {points:number; net:number; players:Record<string, number>}>> = allPointsLedger.sides;
+const faabMatches: Record<string, Record<string, FaabMatch>> = faabLedger.matches;
+const standardTrades = tradeLedger.trades.filter(t=>!faabMatches[t.id]);
+const faabTrades = tradeLedger.trades.filter(t=>faabMatches[t.id]).map(trade=>{
+  const seller=trade.sides.find(s=>faabMatches[trade.id][s.rosterId])!;
+  const buyer=trade.sides.find(s=>s.rosterId!==seller.rosterId)!;
+  const match=faabMatches[trade.id][seller.rosterId];
+  const points=allSides[trade.id][buyer.rosterId].points;
+  return {trade,seller,buyer,match,points,rate:points/match.amount,player:buyer.incoming[0].name};
+}).sort((a,b)=>b.rate-a.rate || b.points-a.points || a.trade.date.localeCompare(b.trade.date));
 const tradeBoards = (['all','starts'] as const).reduce((boards,mode)=>{
-  const trades = tradeLedger.trades.map(trade => {
+  const trades = standardTrades.map(trade => {
     if (mode === 'starts') return trade;
-    return {...trade, sides:trade.sides.map(side=>{
+    return {...trade,sides:trade.sides.map(side=>{
       const full=allSides[trade.id][side.rosterId];
-      return {...side, points:full.points, net:full.net,
-        incoming:side.incoming.map(p=>({...p,points:p.playerId ? full.players[p.playerId] : null}))};
+      return {...side,points:full.points,net:full.net,
+        incoming:side.incoming.map(p=>p.playerId!==undefined ? {...p,points:full.players[p.playerId]} : p)};
     })};
   });
-  const standings = tradeLedger.teams.map(t=>mode==='starts'?t:{...t,...allPointsLedger.teams.find(x=>x.rosterId===t.rosterId)!})
-    .sort((a,b)=>b.net-a.net);
+  const standings = tradeLedger.teams.map(t=>{
+    const totals=trades.reduce((sum,trade)=>{
+      const side=trade.sides.find(s=>s.rosterId===t.rosterId);
+      if(side){sum.incomingPoints+=side.points;sum.outgoingPoints+=side.points-side.net;sum.tradeCount++;}
+      return sum;
+    },{incomingPoints:0,outgoingPoints:0,tradeCount:0});
+    return {...t,tradeCount:totals.tradeCount,incomingPoints:roundPoints(totals.incomingPoints),outgoingPoints:roundPoints(totals.outgoingPoints),net:roundPoints(totals.incomingPoints-totals.outgoingPoints)};
+  }).sort((a,b)=>b.net-a.net);
   const deals = trades.map(trade=>({trade,impact:Math.max(...trade.sides.map(side=>Math.abs(side.net)))}))
     .sort((a,b)=>b.impact-a.impact || b.trade.date.localeCompare(a.trade.date) || a.trade.id.localeCompare(b.trade.id));
   return {...boards,[mode]:{standings,deals}};
-},{ } as Record<TradeMode,{standings:typeof tradeLedger.teams;deals:{trade:typeof tradeLedger.trades[number];impact:number}[]}>);
+},{ } as Record<Exclude<TradeMode,'faab'>,TradeBoard>);
 const featuredCount = 3;
 
 const TradeCard = ({deal, rank}: {deal: typeof tradeBoards.all.deals[number]; rank: number}) => {
@@ -41,7 +61,7 @@ const TradeCard = ({deal, rank}: {deal: typeof tradeBoards.all.deals[number]; ra
       <summary>
         <span className="afl13-deal-rank">#{rank}</span>
         <span className="afl13-deal-names"><strong>{name(sides[0].rosterId)} vs. {name(sides[1].rosterId)}</strong>
-          <small>{impact > 0 ? `${name(sides[0].rosterId)} won the deal` : 'Even'} · {tradeDate(trade.date)}</small>
+          <small>{impact > 0 ? `${name(sides[0].rosterId)} led on player points` : 'Even on player points'} · {tradeDate(trade.date)}</small>
         </span>
         <span className="afl13-deal-impact"><strong>{score(impact)}</strong><small>pt swing</small></span>
       </summary>
@@ -55,7 +75,33 @@ const TradeCard = ({deal, rank}: {deal: typeof tradeBoards.all.deals[number]; ra
             <div><dt>Net</dt><dd>{delta(side.net)}</dd></div>
           </dl>
           <ul>{side.incoming.map((x,i)=><li key={i}><span>{x.name}</span>{x.points!==null && <b>{score(x.points)}</b>}</li>)}</ul>
+
         </div>)}</div>
+      </div>
+    </details>
+  </article>;
+};
+
+const FaabTradeCard = ({deal,rank}:{deal:typeof faabTrades[number];rank:number}) => {
+  const {trade,seller,buyer,match,points,rate,player}=deal;
+  const claim=match.claim;
+  return <article className="afl13-deal afl13-faab-deal" data-rate={rate}>
+    <details className="afl13-deal-card">
+      <summary>
+        <span className="afl13-deal-rank">#{rank}</span>
+        <span className="afl13-deal-names"><strong>{player}</strong><small>{name(buyer.rosterId)} paid ${match.amount} · {score(points)} pts</small></span>
+        <span className="afl13-deal-impact"><strong>{score(rate)}</strong><small>pts / $</small></span>
+      </summary>
+      <div className="afl13-deal-body">
+        <p className="afl13-fine">{tradeDate(trade.date)} · {name(buyer.rosterId)} bought from {name(seller.rosterId)}</p>
+        <div className="afl13-deal-sides">
+          <div><h4>{name(buyer.rosterId)} · Player received</h4><p>{player} · <strong>{score(points)} pts</strong></p></div>
+          <div><h4>{name(seller.rosterId)} · ${match.amount} FAAB received</h4>
+            {claim ? <p>{claim.name} · ${claim.bid} bid on {tradeDate(claim.date)} · <strong>{score(claim.points)} pts</strong> <small>Matched pickup, not confirmed funding</small></p>
+              : <p>No eligible pickup matched. FAAB left unvalued.</p>}
+          </div>
+        </div>
+        {claim && <p className="afl13-faab-match"><strong>Points edge:</strong> {points===claim.points?'Even':`${name(points>claim.points?buyer.rosterId:seller.rosterId)} by ${score(Math.abs(points-claim.points))}`}.</p>}
       </div>
     </details>
   </article>;
@@ -63,7 +109,7 @@ const TradeCard = ({deal, rank}: {deal: typeof tradeBoards.all.deals[number]; ra
 
 const TradeSection: React.FC = () => {
   const [mode,setMode] = useState<TradeMode>('all');
-  const {standings:tradeStandings,deals:rankedDeals} = tradeBoards[mode];
+  const {standings:tradeStandings,deals:rankedDeals} = tradeBoards[mode==='faab'?'all':mode];
   const hammer = tradeStandings[0];
   const nail = tradeStandings[tradeStandings.length-1];
   return (
@@ -73,10 +119,16 @@ const TradeSection: React.FC = () => {
         <div className="afl13-trade-toggle" role="group" aria-label="Trade scoring view">
           <button type="button" aria-pressed={mode==='all'} onClick={()=>setMode('all')}>All Points</button>
           <button type="button" aria-pressed={mode==='starts'} onClick={()=>setMode('starts')}>Starter Points</button>
+          <button type="button" aria-pressed={mode==='faab'} onClick={()=>setMode('faab')}>FAAB Trades</button>
         </div>
-        <p className="afl13-fine" aria-live="polite">{mode==='all'?'Starters and bench. Shows the scoring each trade brought onto the roster.':'Starters only. Shows what actually hit the matchup scoreboard.'} Through Week {tradeLedger.throughWeek}.</p>
+        <p className="afl13-fine" aria-live="polite">{mode==='faab'?'One player for FAAB only. Ranked by the points the player produced per dollar paid.':mode==='all'?'Starters and bench. Pure player-for-FAAB deals are in their own tab.':'Actual starts only. Pure player-for-FAAB deals are in their own tab.'} Through Week {tradeLedger.throughWeek}.</p>
       </div>
-      <p className="afl13-fine afl13-compare-callout"><strong>Same deal, two scoreboards:</strong> Kyle Monangai scored 0.00 as a starter for Pranav J, but 82.50 including the bench. Ankith’s season trade net goes from +122.72 in starts to +7.26 in all points.</p>
+      {mode==='faab' ? <div className="afl13-trade-list" id="ranked-deals">
+        <h3>{faabTrades.length} player-for-FAAB deals</h3>
+        <p className="afl13-fine">Best points per dollar first. Tap for the seller’s matched waiver pickup, if any. D/ST waiver pickups don’t count.</p>
+        <div className="afl13-deals afl13-featured-deals" aria-label="Three best FAAB values">{faabTrades.slice(0,featuredCount).map((deal,i)=><FaabTradeCard key={deal.trade.id} deal={deal} rank={i+1} />)}</div>
+        <details className="afl13-details"><summary>{faabTrades.length-featuredCount} more FAAB deals</summary><div className="afl13-deals afl13-remaining-deals">{faabTrades.slice(featuredCount).map((deal,i)=><FaabTradeCard key={deal.trade.id} deal={deal} rank={i+featuredCount+1} />)}</div></details>
+      </div> : <>
       {hammer && nail && <div className="afl13-scorestrip afl13-trade-strip">
         <div><span>Biggest hammer</span><strong>{delta(hammer.net)}</strong><small>{name(hammer.rosterId)} · season net</small></div>
         <div><span>Biggest nail</span><strong>{delta(nail.net)}</strong><small>{name(nail.rosterId)} · season net</small></div>
@@ -90,14 +142,15 @@ const TradeSection: React.FC = () => {
         </details>
       </div>
       <div className="afl13-team-totals"><div className="afl13-table-scroll"><table className="afl13-trades"><caption>Season trade scoreboard · {mode==='all'?'all points':'starter points'}</caption><thead><tr><th scope="col">Manager</th><th scope="col">In</th><th scope="col">Out</th><th scope="col">Net</th><th scope="col">Call</th></tr></thead><tbody>{tradeStandings.map(t=><tr key={t.rosterId}><th scope="row">{name(t.rosterId)}</th><td>{score(t.incomingPoints)}</td><td>{score(t.outgoingPoints)}</td><td>{delta(t.net)}</td><td>{!t.tradeCount?'No trades':t.net>0?'Hammer':t.net<0?'Nail':'Even'}</td></tr>)}</tbody></table></div></div>
-      <details className="afl13-details"><summary>Three starter-points deals from the booth</summary><ul className="afl13-booth-calls">
+      <details className="afl13-details"><summary>Starter-points highlights from the booth</summary><ul className="afl13-booth-calls">
         <li><strong>The headliner:</strong> Christian Watson (235.40) and RJ Harvey (74.80) made the Garden’s August swap a 181.20-point win. DJ Moore and TreVeyon Henderson put 129.00 back on GarVeen’s side.</li>
         <li><strong>The rematch with receipts:</strong> Ankith’s eight-player swap with Abhishek is +78.10 so far. Tetairoa McMillan put up 156.90 for the new club; the two managers meet with a playoff berth in play.</li>
-        <li><strong>The $5 special:</strong> Pranav J bought Jordan Love for $5 FAAB. That’s 81.46 starter points. Love’s already paid for the concession stand.</li>
-      </ul></details>
+      </ul></details></>}
       <details className="afl13-details"><summary>How we counted it</summary><ul>
         <li>All Points uses Sleeper’s recorded scoring for each player week, even when the player sat. Starter Points counts only actual starts. Neither uses projections or best-ball lineups.</li>
-        <li>In is what incoming players scored for you. Out is what outgoing players scored for the other side. Net is In minus Out.</li>
+        <li>The FAAB Trades tab ranks the acquired player’s total points per dollar. For the seller, we show a best eligible paid pickup after the trade, at or below the FAAB received. When deals compete for the same pickup, the matches maximize combined points without reusing a claim. D/ST pickups are excluded; direct D/ST trades are unchanged.</li>
+        <li>Pickup points count while that player remained with the claiming team, through Week 13. Sleeper records what was paid, not which dollars funded it. Unmatched FAAB is left unvalued.</li>
+        <li>Main tab totals omit pure player-for-FAAB deals. In is what incoming players scored for you, Out is what outgoing players scored for the other side, and Net is the difference.</li>
         {tradeLedger.notes.slice(1).filter(n=>!n.startsWith('Sleeper draft-pick ownership rows')).map(n=><li key={n}>{n}</li>)}
       </ul></details>
     </section>

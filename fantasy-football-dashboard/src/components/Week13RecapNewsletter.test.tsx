@@ -7,6 +7,7 @@ import { activeSeason } from '../config/seasons';
 import { forecast, guide, issue, mickey, pairs, previews, teams } from '../data/week13Recap2026';
 import ledger from '../data/week13Trades2026.json';
 import allLedger from '../data/week13TradesAllPoints2026.json';
+import faabLedger from '../data/week13TradesFaabPoints2026.json';
 
 test('main card renders six finals, all 12 rooting cards and the full forecast', () => {
   const {container} = render(<Week13RecapNewsletter />);
@@ -19,7 +20,7 @@ test('main card renders six finals, all 12 rooting cards and the full forecast',
   expect(container.querySelectorAll('.afl13-guide')).toHaveLength(12);
   expect(container.querySelectorAll('.afl13-ranks li')).toHaveLength(12);
   expect(container.querySelectorAll('.afl13-critical')).toHaveLength(6);
-  expect(container.querySelectorAll('.afl13-deals article')).toHaveLength(ledger.trades.length);
+  expect(container.querySelectorAll('.afl13-deals article')).toHaveLength(ledger.trades.length-Object.keys(faabLedger.matches).length);
   expect(mickey.id).toBe(5);
 });
 
@@ -66,7 +67,7 @@ test('features the three biggest net swings and keeps every smaller trade in ord
   expect(featured[0]).toHaveTextContent('Christian Watson');
   expect(featured[1]).toHaveTextContent('89.70pt swing');
   expect(featured[2]).toHaveTextContent('81.80pt swing');
-  expect(cards).toHaveLength(54);
+  expect(cards).toHaveLength(24);
   const values = cards.map(card => Number(card.dataset.impact));
   expect(values).toEqual([...values].sort((a,b)=>b-a));
   expect(cards.at(-1)).toHaveTextContent('0.00pt swing');
@@ -74,7 +75,7 @@ test('features the three biggest net swings and keeps every smaller trade in ord
   expect(other.open).toBe(false);
   other.querySelector('summary')!.click();
   expect(other.open).toBe(true);
-  expect(other.querySelectorAll('.afl13-deal')).toHaveLength(51);
+  expect(other.querySelectorAll('.afl13-deal')).toHaveLength(21);
 });
 
 
@@ -84,13 +85,14 @@ test('compares all rostered scoring and actual starter scoring without changing 
   const starter=screen.getByRole('button',{name:'Starter Points'});
   const teamRow=()=>Array.from(container.querySelectorAll('.afl13-trades tbody tr')).find(row=>row.querySelector('th')?.textContent==='Ankith');
   const impact=()=>container.querySelector('.afl13-featured-deals article')?.getAttribute('data-impact');
+  fireEvent.click(all);
   expect(all).toHaveAttribute('aria-pressed','true');
   expect(impact()).toBe('171.1');
-  expect(teamRow()).toHaveTextContent('463.04455.78+7.26');
+  expect(teamRow()).toHaveTextContent('376.70337.86+38.84');
   fireEvent.click(starter);
   expect(starter).toHaveAttribute('aria-pressed','true');
   expect(impact()).toBe('181.2');
-  expect(teamRow()).toHaveTextContent('424.94302.22+122.72');
+  expect(teamRow()).toHaveTextContent('358.80290.40+68.40');
   fireEvent.click(all);
   expect(impact()).toBe('171.1');
   expect(Object.keys(allLedger.sides)).toHaveLength(54);
@@ -111,4 +113,42 @@ test('rooting guide keeps the actionable point gaps and hides swings over 120', 
   expect(tickers.length).toBeGreaterThan(0);
   const gaps=tickers.flatMap(el=>el.textContent?.match(/\d+\.\d{2}/g) || []).map(Number);
   expect(Math.max(...gaps)).toBeLessThanOrEqual(120);
+});
+
+test('pure player-for-FAAB deals are separate, sorted by value, and use unique affordable pickups', () => {
+  const {container}=render(<Week13RecapNewsletter />);
+  expect(container.querySelectorAll('.afl13-deal')).toHaveLength(24);
+  const button=screen.getByRole('button',{name:'FAAB Trades'});
+  fireEvent.click(button);
+  expect(button).toHaveAttribute('aria-pressed','true');
+  expect(screen.getByText('30 player-for-FAAB deals')).toBeInTheDocument();
+  expect(container.querySelector('.afl13-trades')).not.toBeInTheDocument();
+  const cards=Array.from(container.querySelectorAll<HTMLElement>('.afl13-faab-deal'));
+  const rates=cards.map(c=>Number(c.dataset.rate));
+  expect(cards).toHaveLength(30);
+  expect(rates).toEqual([...rates].sort((a,b)=>b-a));
+  expect(cards[0].querySelector('summary')).toHaveTextContent('Antonio Williams');
+  expect(cards[0].querySelector('summary')).toHaveTextContent('22.17');
+  expect(cards[1].querySelector('summary')).toHaveTextContent('Jordan Love');
+  const credited=new Set<string>();
+  for(const [tradeId,sides] of Object.entries(faabLedger.matches)){
+    const trade=ledger.trades.find(t=>t.id===tradeId)!;
+    expect(trade.sides.some(s=>s.incoming.length===1 && s.incoming[0].kind==='player')).toBe(true);
+    expect(trade.sides.some(s=>s.incoming.length>0 && s.incoming.every(p=>p.kind==='faab'))).toBe(true);
+    for(const receipt of Object.values(sides)){
+      const claim=receipt.claim;
+      if(!claim) continue;
+      expect(claim.bid).toBeGreaterThan(0);
+      expect(claim.bid).toBeLessThanOrEqual(receipt.amount);
+      expect(Date.parse(claim.date)).toBeGreaterThan(Date.parse(trade.date));
+      expect(credited.has(claim.id)).toBe(false);
+      credited.add(claim.id);
+    }
+  }
+  expect(credited.size).toBe(faabLedger.creditedClaims);
+  expect(credited.size).toBeGreaterThan(0);
+  expect(screen.getByText(/Kalif Raymond · \$6 bid/)).toBeInTheDocument();
+  expect(screen.getByText(/D\/ST waiver pickups don’t count/)).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button',{name:'All Points'}));
+  expect(container.querySelectorAll('.afl13-deal')).toHaveLength(24);
 });

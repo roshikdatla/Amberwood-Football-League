@@ -4,6 +4,7 @@
 Usage:
   python3 scripts/captureWeek13Trades.py > src/data/week13Trades2026.json
   python3 scripts/captureWeek13Trades.py --all-points > src/data/week13TradesAllPoints2026.json
+  python3 scripts/captureWeek13Trades.py --faab-points > src/data/week13TradesFaabPoints2026.json
 A transaction contributes actual Sleeper starter points only during its continuous
 recipient ownership stint. A drop or trade closes the stint; later pickups never
 reopen it. Draft-slot value is displayed separately from transaction net.
@@ -179,8 +180,18 @@ def capture():
                 points[key] += score(raw)
                 scoring_weeks[key].append(week)
 
-    if '--all-points' in sys.argv:
-        return all_points_ledger(data, trade_rows, history, starts, ends, kickoff, players, name, points, scoring_weeks, ids)
+    if '--all-points' in sys.argv or '--faab-points' in sys.argv:
+        paid_waivers = {}
+        if '--faab-points' in sys.argv:
+            for tid, (_, t) in all_transactions.items():
+                bid = int((t.get('settings') or {}).get('waiver_bid', 0) or 0)
+                adds = t.get('adds') or {}
+                if t['type'] == 'waiver' and bid > 0 and len(adds) == 1 and posted(t) <= ends[WEEK] + 5*60*60*1000:
+                    pid, rid = next(iter(adds.items()))
+                    if pid.isalpha() or players.get(pid, {}).get('position') in ('DEF','DST','D/ST'):
+                        continue
+                    paid_waivers[tid] = {'bid':bid,'pid':pid,'rid':rid,'when':posted(t)}
+        return all_points_ledger(data, trade_rows, history, starts, ends, kickoff, players, name, points, scoring_weeks, ids, paid_waivers)
 
     team = {rid: {'rosterId': rid, 'incomingPoints': Decimal(), 'outgoingPoints': Decimal(), 'tradeCount': 0} for rid in ids}
     trade_output = []
@@ -258,10 +269,11 @@ def capture():
     }
 
 
-def all_points_ledger(data, trades, history, starts, ends, kickoff, players, name, starter_points, starter_weeks, ids):
+def all_points_ledger(data, trades, history, starts, ends, kickoff, players, name, starter_points, starter_weeks, ids, waivers):
     """Use Sleeper's per-player league scoring and roster ownership at kickoff."""
     trade_ids = set(trades)
-    touched = {pid for t in trades.values() for pid in (t['adds'] or {})}
+    tracked_ids = trade_ids | set(waivers)
+    touched = {pid for t in trades.values() for pid in (t['adds'] or {})} | {w['pid'] for w in waivers.values()}
     points = defaultdict(Decimal)
     appearances = {}
     unattributed = []
@@ -287,14 +299,18 @@ def all_points_ledger(data, trades, history, starts, ends, kickoff, players, nam
             game_start = kickoff.get((week, NFL_ALIASES.get(team_code, team_code)))
             pre = next((e for e in reversed(hist) if e[0] <= starts[week]), None)
             mid = [e for e in hist if starts[week] < e[0] <= ends[week]]
-            if game_start is None and mid and week_scores.get(pid) and any(e and e[1] in trade_ids for e in [pre,*mid]):
+            if game_start is None and mid and week_scores.get(pid) and any(e and e[2] is not None and e[1] in tracked_ids for e in [pre,*mid]):
                 unattributed.append({'week':week,'player':name(pid),'points':as_number(week_scores[pid])})
                 continue
             ts = game_start if game_start is not None else starts[week]
             entry = next((e for e in reversed(hist) if e[0] <= ts), None)
-            if not entry or entry[1] not in trade_ids:
+            if not entry or entry[1] not in tracked_ids:
                 continue
             _, tid, rid, _ = entry
+            if rid is None:
+                continue
+            if tid in waivers:
+                assert (pid,rid) == (waivers[tid]['pid'],waivers[tid]['rid'])
             if pid not in week_scores:
                 if game_start is not None:
                     missing.append({'week':week,'player':name(pid),'rosterId':rid,'tradeId':tid})
@@ -329,6 +345,8 @@ def all_points_ledger(data, trades, history, starts, ends, kickoff, players, nam
             team_in[rid] += totals[rid]
             team_out[rid] += totals[other]
     assert sum(team_in.values()) == sum(team_out.values())
+    if '--faab-points' in sys.argv:
+        return match_faab(trades, waivers, points, name, ids, unattributed, missing)
     return {
         'throughWeek': WEEK,
         'sides': deal_scores,
@@ -339,9 +357,94 @@ def all_points_ledger(data, trades, history, starts, ends, kickoff, players, nam
     }
 
 
+def best_assignment(weight):
+    """Maximum-weight row-to-column matching, including zero-weight dummies."""
+    n = len(weight)
+    if not n:
+        return []
+    m = len(weight[0])
+    assert m >= n
+    u, v, p, way = [0]*(n+1), [0]*(m+1), [0]*(m+1), [0]*(m+1)
+    for i in range(1,n+1):
+        p[0], j0 = i, 0
+        low, used = [10**18]*(m+1), [False]*(m+1)
+        while True:
+            used[j0] = True
+            i0, delta, j1 = p[j0], 10**18, 0
+            for j in range(1,m+1):
+                if not used[j]:
+                    cur = -weight[i0-1][j-1]-u[i0]-v[j]
+                    if cur < low[j]:
+                        low[j], way[j] = cur, j0
+                    if low[j] < delta:
+                        delta, j1 = low[j], j
+            for j in range(m+1):
+                if used[j]:
+                    u[p[j]] += delta
+                    v[j] -= delta
+                else:
+                    low[j] -= delta
+            j0 = j1
+            if p[j0] == 0:
+                break
+        while j0:
+            j1 = way[j0]
+            p[j0], j0 = p[j1], j1
+    result = [-1]*n
+    for j in range(1,m+1):
+        if p[j]:
+            result[p[j]-1] = j-1
+    return result
+
+
+def match_faab(trades, waivers, points, name, ids, unattributed, missing):
+    receipts = defaultdict(list)
+    for tid, tx in trades.items():
+        amounts = defaultdict(int)
+        for b in tx.get('waiver_budget') or []:
+            if int(b['amount']) > 0:
+                amounts[b['receiver']] += int(b['amount'])
+        adds = tx.get('adds') or {}
+        if len(adds) != 1 or tx.get('draft_picks') or len(amounts) != 1:
+            continue
+        rid, amount = next(iter(amounts.items()))
+        player_receiver = next(iter(adds.values()))
+        if rid == player_receiver or set(tx['roster_ids']) != {rid,player_receiver}:
+            continue
+        if any(int(b['amount']) > 0 and b['sender'] != player_receiver for b in tx['waiver_budget']):
+            continue
+        receipts[rid].append((posted(tx),tid,amount))
+    picks = {}
+    used = set()
+    for rid in ids:
+        received = sorted(receipts[rid])
+        paid = sorted(((tid,w,points[tid,rid,w['pid']]) for tid,w in waivers.items() if w['rid']==rid),
+                      key=lambda v:(v[1]['when'],v[0]))
+        # Prioritize combined points, then number of matched claims. No claim
+        # can appear twice, even if multiple earlier FAAB trades could cover it.
+        def eligible(when, amount, w, val):
+            return w['when'] > when and w['bid'] <= amount and val >= 0
+        weights = [[int(val*100)*(len(received)+1)+1 if eligible(when,amount,w,val) else -1
+                    for _,w,val in paid] + [0]*len(received) for when,_,amount in received]
+        for (when,tid,amount),j in zip(received,best_assignment(weights)):
+            claim = None
+            if 0 <= j < len(paid):
+                claim_id,w,val = paid[j]
+                assert eligible(when,amount,w,val) and claim_id not in used
+                used.add(claim_id)
+                claim = {'id':claim_id,'name':name(w['pid']),'bid':w['bid'],'points':as_number(val),'date':stamp(w['when'])}
+            picks.setdefault(tid,{})[rid] = {'amount':amount,'claim':claim}
+    return {'throughWeek':WEEK,'matches':picks,'paidClaims':len(waivers),'creditedClaims':len(used),
+            'unattributed':unattributed,'withoutMatchupScore':missing}
+
+
 if __name__ == '__main__':
     result = capture()
     print(json.dumps(result, ensure_ascii=False, separators=(',', ':')))
+    if '--faab-points' in sys.argv:
+        print(f"{len(result['matches'])} FAAB trades; {result['creditedClaims']} unique matches from {result['paidClaims']} paid claims; "
+              f"{len(result['unattributed'])} unresolved; {len(result['withoutMatchupScore'])} without a weekly score.", file=sys.stderr)
+        sys.exit()
     if '--all-points' in sys.argv:
         print(f"{len(result['sides'])} trades, {result['playerWeeks']} scored player-weeks; {len(result['unattributed'])} unresolved; {len(result['withoutMatchupScore'])} without a weekly matchup score.", file=sys.stderr)
         sys.exit()
