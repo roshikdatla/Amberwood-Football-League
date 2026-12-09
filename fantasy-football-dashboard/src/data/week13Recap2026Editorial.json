@@ -1,0 +1,97 @@
+{
+  "mickeyNote": "Taaha scored 93.46, 11th on the week. Play the same lineup against everybody and he goes 1–10. The one? Aditya at 76.10. Of all the doors in the building, Taaha found the only one with a mouse hole.",
+  "recaps": [
+    {
+      "title": "Jefferson takes over the broadcast",
+      "lead": "Sunday, Justin Jefferson goes for 13 catches, 219 yards and a touchdown. That’s 46.40, and Sahil is up 130.10–96.20 before Monday even kicks off. Zach Charbonnet adds 27.50 under the lights anyway. The Jet lands with the biggest win on the board and a very loud claim to the wildcard.",
+      "x": "Justin Jefferson",
+      "xNote": "46.40 points, the week’s highest starter score.",
+      "low": "Jayden Daniels exited with 0.40. Pranav P needed an emergency broadcast; Malik Nabers answered with 4.70 and a test pattern."
+    },
+    {
+      "title": "Rome was built by Sunday",
+      "lead": "Rashee Rice and the Chiefs defense bank 15.70 for Abhishek on Thursday. Roll Sunday: Brock Purdy dials up 28.32, Rome Odunze scores twice for 32.90, and it’s on the Garden’s late crew. Dalton Schultz and Chris Boswell add just 6.70 on Sunday night. Roshik still clinches a berth; the Garden wanted a better finish than that.",
+      "x": "Purdy + Odunze",
+      "xNote": "61.22 points, almost half of Abhishek’s winning total.",
+      "low": "Chris Olave (1.90) and Dalton Schultz (1.50) combined for 3.40. At that point the Garden’s passing game was two guys watering the same empty pot."
+    },
+    {
+      "title": "Monday night, three ways",
+      "lead": "Ja’Marr Chase detonates for 31.20 on Sunday. Ankith’s up 125.52–88.46 at Monday kickoff. Eighty-eight seconds later, CeeDee Lamb is 67 yards downfield and in the end zone. AJ Barner takes it in from the one, then does it again. Seattle’s defense adds 11.00, and Pranav J turns a 37.06-point deficit into a 12.94-point win. That’s a bye clinched with the closing credits rolling.",
+      "x": "Dallas–Seattle",
+      "xNote": "50.00 Monday points from Lamb, Barner and Seattle D/ST.",
+      "low": "Josh Cameron logged 2.50 from the flex. The camera found him for a cameo and then cut straight back to Lamb."
+    },
+    {
+      "title": "The 93-point escape",
+      "lead": "Aditya opens Thursday with 25.70 from his Chiefs–Rams trio. Taaha’s two backs answer with 21.50. Come Sunday, Jakobi Meyers puts up 17.30 while Nico Collins and Germie Bernard manage 5.80 under the Sunday night lights. Jaxon Smith-Njigba adds just 5.20 on Monday, and Taaha still sneaks out with the only winning score under 100.",
+      "x": "Kenneth Walker III + Jakobi Meyers",
+      "xNote": "36.30 together, enough to separate two very quiet offenses.",
+      "low": "Nico Collins at 4.50 and Germie Bernard at 1.30 made for a Sunday night double feature. Somebody tell the truck it can cut back to the studio."
+    },
+    {
+      "title": "Golden takes it out of first gear",
+      "lead": "Thursday opens with the fireworks of Travis Kelce’s 6.40 against Justin Tucker’s 7.50. Then Matthew Golden posts 27.60 on Sunday, Jahmyr Gibbs adds 23.50, and Drake London adds 22.80. Javonte Williams and Ryan Flournoy trade 7.60 for 7.30 Monday, and Anudeep locks a bye.",
+      "x": "Golden, Gibbs + London",
+      "xNote": "73.90 combined for Made in Jahmyrica.",
+      "low": "Jameson Williams gave Abhiram 3.40. The deep threat went for a very short commercial break."
+    },
+    {
+      "title": "Saquon grabs the remote",
+      "lead": "Blake Corum puts 15.00 in GarVeen’s corner Thursday against Konata Mumpfield’s 6.30. Then Saquon Barkley hits 100 rushing yards and scores twice on Sunday, and Khalil Shakir adds 21.50. Josh Allen’s 21.68 keeps it tight, but Sahit takes the closest game on the card and keeps the bottom-two race alive.",
+      "x": "Saquon Barkley + Khalil Shakir",
+      "xNote": "47.80 points for Sahit, more than 40% of his score.",
+      "low": "Malachi Fields (4.40) and Dominic Zvada (3.10) combined for 7.50. Even their two-man replay comes up 0.28 short of the margin."
+    }
+  ],
+  "previews": [
+    {
+      "home": 1,
+      "away": 7,
+      "homePts": 147,
+      "awayPts": 130,
+      "title": "Gibbs vs. McCaffrey, with seeding on the line",
+      "note": "Anudeep loses Javonte Williams and Jeremiyah Love to byes, and Gibbs is dealing with ankle swelling. Burrow vs. Kansas City and Carnell Tate’s 34.20 last week still give him the edge. McCaffrey and Kittle draw the Rams; Pranav P needs an Aubrey replacement and should watch Daniels’ ankle."
+    },
+    {
+      "home": 5,
+      "away": 11,
+      "homePts": 114,
+      "awayPts": 121,
+      "title": "The 1.01 undercard is a main event",
+      "note": "Neither side loses a headliner to a bye. Josh Allen at Green Bay and Amon-Ra St. Brown vs. Tennessee give GarVeen the edge, with Jonathan Taylor back from bye at Philadelphia. Taaha’s counter is JSN vs. the Giants; Trevor Lawrence gets Pittsburgh and Kyren Williams faces San Francisco."
+    },
+    {
+      "home": 8,
+      "away": 12,
+      "homePts": 111,
+      "awayPts": 129,
+      "title": "The upset bid vs. the top-seed chase",
+      "note": "Pranav J loses CeeDee Lamb; Sahit loses Michael Wilson. Loveland missed Week 13 with a knee injury. DeVonta Smith draws Indianapolis and Jonah Coleman gets the Jets, enough to favor Pranav J even against Barkley vs. Indy and Waddle at the Jets. Bhayshul Tuten missed Week 13; watch his status."
+    },
+    {
+      "home": 3,
+      "away": 10,
+      "homePts": 123,
+      "awayPts": 104,
+      "title": "The Garden gets Abhiram without McBride",
+      "note": "McBride and Ryan Flournoy are on bye. Tee Higgins’ hamstring is a watch, while Bucky Irving at Baltimore and Bo Nix at the Jets keep this competitive. Bijan at Cleveland, plus Josh Jacobs and Christian Watson vs. Buffalo, give Roshik the edge. Check Bowers’ ankle and the tight end pivot."
+    },
+    {
+      "home": 6,
+      "away": 9,
+      "homePts": 139,
+      "awayPts": 108,
+      "title": "Can the Jet score without the Dallas cockpit?",
+      "note": "Dak Prescott and George Pickens are on bye; Darnold and Charbonnet get the Giants, and Justin Jefferson travels to New England after 46.40 last week. Aditya has no equivalent bye hit and counters with Mahomes at Cincinnati and James Cook at Green Bay. Watch Parker Washington’s status after he missed Week 13."
+    },
+    {
+      "home": 2,
+      "away": 4,
+      "homePts": 116,
+      "awayPts": 133,
+      "title": "The rematch that can open the fifth seed",
+      "note": "Neither side has a major bye loss. Jeanty and Hall are back from bye; Chase faces Kansas City and McMillan gets New Orleans. Abhishek has Purdy and Mike Evans against the Rams, Chase Brown vs. Kansas City, and Odunze at Miami. Ankith’s restored backfield tips the pick."
+    }
+  ]
+}

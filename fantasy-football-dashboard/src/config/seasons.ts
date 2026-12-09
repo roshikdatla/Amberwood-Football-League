@@ -30,8 +30,8 @@ export const seasons: Record<SeasonKey, SeasonConfig> = {
     leagueId: configuredActiveLeagueId || defaultActiveLeagueId,
     status: 'active',
     newsletterBasePath: '/newsletters',
-    latestNewsletterPath: '/newsletters/week12-recap',
-    latestNewsletterLabel: 'Week 12 Final Recap',
+    latestNewsletterPath: '/newsletters/week13-recap',
+    latestNewsletterLabel: 'Week 13 Recap & Week 14 Rooting Guide',
     isLeagueIdConfigured: Boolean(configuredActiveLeagueId || defaultActiveLeagueId),
   },
   '2025': {

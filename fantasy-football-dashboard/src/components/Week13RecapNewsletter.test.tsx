@@ -1,0 +1,50 @@
+import '@testing-library/jest-dom';
+import React from 'react';
+import { render, screen } from '@testing-library/react';
+import CurrentSeasonNewsletterCollection from './CurrentSeasonNewsletterCollection';
+import Week13RecapNewsletter from './Week13RecapNewsletter';
+import { activeSeason } from '../config/seasons';
+import { forecast, guide, issue, mickey, pairs, previews, teams } from '../data/week13Recap2026';
+import ledger from '../data/week13Trades2026.json';
+
+test('main card renders six finals, all 12 rooting cards and the full forecast', () => {
+  const {container} = render(<Week13RecapNewsletter />);
+  expect(screen.getAllByText('Final', {exact:true})).toHaveLength(6);
+  expect(screen.getByText('Taaha · 93.46 pts')).toBeInTheDocument();
+  expect(screen.getByText('Amberwood AI’s Prediction')).toBeInTheDocument();
+  expect(screen.getByText('Hammer vs. Nail',{selector:'h2'})).toBeInTheDocument();
+  expect(screen.getByText('Seed 6 · Wildcard')).toBeInTheDocument();
+  expect(container.querySelectorAll('.afl13-guide')).toHaveLength(12);
+  expect(container.querySelectorAll('.afl13-ranks li')).toHaveLength(12);
+  expect(container.querySelectorAll('.afl13-critical')).toHaveLength(6);
+  expect(container.querySelectorAll('.afl13-deals article')).toHaveLength(ledger.trades.length);
+  expect(mickey.id).toBe(5);
+});
+
+test('actual and projected scores use the correct fixtures; wildcard overrides record rank', () => {
+  expect(issue.completedWeek).toBe(13);
+  expect(teams.every(t=>t.wins+t.losses+t.ties===13)).toBe(true);
+  expect(pairs.map(p=>p.map(t=>t.id))).toEqual([[6,7],[2,3],[12,4],[5,9],[1,10],[8,11]]);
+  expect(previews.map(p=>[p.home,p.away])).toEqual(issue.fixtures['14']);
+  expect(Object.keys(guide)).toHaveLength(12);
+  expect(forecast.rows.every(t=>t.wins+t.losses+t.ties===14)).toBe(true);
+  expect(forecast.seeds.map(t=>t.id)).toEqual([1,12,3,7,4,6]);
+  expect(forecast.rows.map(t=>t.id)).toEqual([1,12,3,7,4,10,6,9,11,2,5,8]);
+  expect(forecast.byes.map(t=>t.id)).toEqual([5,8]);
+});
+
+test('trade ledger balances across deals and teams', () => {
+  expect(ledger.throughWeek).toBe(13);
+  expect(ledger.teams).toHaveLength(12);
+  expect(ledger.trades.length).toBeGreaterThan(0);
+  expect(new Set(ledger.trades.map(t=>t.id)).size).toBe(ledger.trades.length);
+  expect(ledger.teams.reduce((n,t)=>n+t.net,0)).toBeCloseTo(0,2);
+  ledger.trades.forEach(t=>expect(t.sides.reduce((n,s)=>n+s.net,0)).toBeCloseTo(0,2));
+});
+
+test('latest issue is first in the archive and Week 12 remains available', () => {
+  const {container}=render(<CurrentSeasonNewsletterCollection />);
+  expect(activeSeason.latestNewsletterPath).toBe('/newsletters/week13-recap');
+  expect(container.querySelector('.newsletter-card a')).toHaveAttribute('href','/newsletters/week13-recap');
+  expect(container.querySelector('a[href="/newsletters/week12-recap"]')).toBeInTheDocument();
+});
