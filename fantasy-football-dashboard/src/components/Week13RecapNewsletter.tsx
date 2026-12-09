@@ -95,17 +95,10 @@ const TradeSection: React.FC = () => {
         <li><strong>The rematch with receipts:</strong> Ankith’s eight-player swap with Abhishek is +78.10 so far. Tetairoa McMillan put up 156.90 for the new club; the two managers meet with a playoff berth in play.</li>
         <li><strong>The $5 special:</strong> Pranav J bought Jordan Love for $5 FAAB. That’s 81.46 starter points. Love’s already paid for the concession stand.</li>
       </ul></details>
-      <details className="afl13-details"><summary>Draft-pick moves · separate from the team grades</summary>
-        <p className="afl13-fine">Sleeper shows which way the picks moved, but doesn’t preserve full offline packages. These are ownership moves, not additional scored trades.</p>
-        <ul>{tradeLedger.draftPickSwaps.map((p,i)=><li key={i}>
-          {p.season} {p.pickNo ? `pick No. ${p.pickNo}` : `round ${p.round}`} ({name(p.originalRosterId)}’s slot): {name(p.fromRosterId)} → {name(p.toRosterId)}
-          {p.name && p.points!==null ? ` · ${p.name}, ${score(p.points)} starter points` : ' · no verified starter-point value'}.
-        </li>)}</ul>
-      </details>
       <details className="afl13-details"><summary>How we counted it</summary><ul>
         <li>All Points uses Sleeper’s recorded scoring for each player week, even when the player sat. Starter Points counts only actual starts. Neither uses projections or best-ball lineups.</li>
         <li>In is what incoming players scored for you. Out is what outgoing players scored for the other side. Net is In minus Out.</li>
-        {tradeLedger.notes.slice(1).map(n=><li key={n}>{n}</li>)}
+        {tradeLedger.notes.slice(1).filter(n=>!n.startsWith('Sleeper draft-pick ownership rows')).map(n=><li key={n}>{n}</li>)}
       </ul></details>
     </section>
   );

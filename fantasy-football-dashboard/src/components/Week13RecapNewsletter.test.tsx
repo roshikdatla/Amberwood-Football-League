@@ -14,6 +14,7 @@ test('main card renders six finals, all 12 rooting cards and the full forecast',
   expect(screen.getByText('Taaha · 93.46 pts')).toBeInTheDocument();
   expect(screen.getByText('Amberwood AI’s Prediction')).toBeInTheDocument();
   expect(screen.getByText('Hammer vs. Nail',{selector:'h2'})).toBeInTheDocument();
+  expect(screen.queryByText(/Draft-pick moves/i)).not.toBeInTheDocument();
   expect(screen.getByText('Seed 6 · Wildcard')).toBeInTheDocument();
   expect(container.querySelectorAll('.afl13-guide')).toHaveLength(12);
   expect(container.querySelectorAll('.afl13-ranks li')).toHaveLength(12);
