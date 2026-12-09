@@ -19,7 +19,6 @@
 .afl-week13 .afl13-root-against h4 { color:#903523; }
 .afl-week13 .afl13-guide-list { margin:.15rem 0 0; padding-inline-start:1.2rem; list-style:disc outside; font-size:.93rem; line-height:1.38; }
 .afl-week13 .afl13-guide-list li + li { margin-top:.22rem; }
-.afl-week13 .afl13-guide-rules .afl13-guide-list { margin-top:.55rem; }
 .afl-week13 .afl13-guide .afl13-pf { background:var(--booth-wash); border-inline-start:2px solid var(--booth-hot); padding:.6rem; }
 .afl-week13 .afl13-team-nav { display:flex; gap:.4rem; flex-wrap:wrap; margin:1rem 0; }
 .afl-week13 .afl13-team-nav a { border:1px solid var(--booth-line); padding:.27rem .55rem; border-radius:.2rem; font-size:.88rem; }

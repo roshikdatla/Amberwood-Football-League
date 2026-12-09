@@ -196,15 +196,6 @@ const Week13RecapNewsletter: React.FC = () => (
     </section>
     <section className="week-one-section" id="rooting-guide" aria-labelledby="w13-guide">
       <div className="week-one-section-heading"><h2 id="w13-guide">Week 14 Rooting Guide</h2></div>
-      <details className="afl13-details afl13-guide-rules">
-        <summary>Playoff &amp; Toilet Bowl rules</summary>
-        <ul className="afl13-guide-list">
-          <li><strong>Playoffs:</strong> Five by record; points for (PF) breaks record ties. Top two get byes. The highest PF outside the top five is the No. 6 wildcard.</li>
-          <li><strong>Toilet Bowl:</strong> The bottom two non-playoff teams get the bad bye: no shot at 1.01, best finish ninth, and a shorter path to the 20–10–5. The other four play for 1.01.</li>
-          <li><strong>Points ticker:</strong> Gaps are through Week 13. Matching a gap only ties on PF. Swings over 120 are omitted.</li>
-          <li><strong>Tied games:</strong> Rank by win percentage before PF. The win/loss paths below assume decisive results unless noted.</li>
-        </ul>
-      </details>
       <nav className="afl13-team-nav" aria-label="Jump to your rooting guide">{standings.map(t=><a key={t.id} href={`#root-team-${t.id}`}>{t.manager}</a>)}</nav>
       <div className="afl13-guide-grid">{standings.map(t=>{
         const c = guide[t.id];

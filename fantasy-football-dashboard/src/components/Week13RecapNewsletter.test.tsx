@@ -106,7 +106,8 @@ test('all 12 rooting cards use short labeled bullet lists without taglines', () 
   const {container}=render(<Week13RecapNewsletter />);
   const section=container.querySelector('#rooting-guide')!;
   expect(section.querySelector('.week-one-kicker, .afl13-hook')).not.toBeInTheDocument();
-  expect(section.querySelector('details')!.open).toBe(false);
+  expect(section.querySelector('details')).not.toBeInTheDocument();
+  expect(section.querySelector('.week-one-section-heading')?.nextElementSibling).toHaveClass('afl13-team-nav');
   const cards=Array.from(section.querySelectorAll('.afl13-guide'));
   expect(cards).toHaveLength(12);
   cards.forEach(card=>{
