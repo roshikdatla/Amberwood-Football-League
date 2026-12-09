@@ -97,3 +97,17 @@ test('compares all rostered scoring and actual starter scoring without changing 
   expect(allLedger.withoutMatchupScore).toHaveLength(0);
   expect(allLedger.unattributed).toHaveLength(0);
 });
+
+
+test('rooting guide keeps the actionable point gaps and hides swings over 120', () => {
+  const {container}=render(<Week13RecapNewsletter />);
+  const ankith=container.querySelector('#root-team-4 .afl13-pf')!;
+  expect(ankith).toHaveTextContent('42.72');
+  expect(ankith).toHaveTextContent('101.96');
+  expect(ankith).not.toHaveTextContent('144.32');
+  expect(container.querySelector('#root-team-8 .afl13-pf')).not.toBeInTheDocument();
+  const tickers=Array.from(container.querySelectorAll('.afl13-pf'));
+  expect(tickers.length).toBeGreaterThan(0);
+  const gaps=tickers.flatMap(el=>el.textContent?.match(/\d+\.\d{2}/g) || []).map(Number);
+  expect(Math.max(...gaps)).toBeLessThanOrEqual(120);
+});

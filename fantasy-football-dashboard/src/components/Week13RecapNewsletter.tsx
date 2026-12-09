@@ -154,14 +154,14 @@ const Week13RecapNewsletter: React.FC = () => (
         <article><h3>The playoff cut</h3><p>Five by record, with points for (PF) breaking record ties. Seeds 1 and 2 get byes. Then the highest-scoring team <em>outside</em> those five gets seed 6, whatever its record.</p></article>
         <article><h3>The Toilet Bowl cut</h3><p>Of the six non-playoff teams, the bottom two get the bad kind of bye: no shot at 1.01, best possible finish ninth, and a shorter road to the 20–10–5. The other four play for next year’s first pick.</p></article>
       </div>
-      <p className="afl13-fine">PF gaps are cumulative-season gaps entering Week 14. Matching a listed gap exactly only ties on points. “Normal bracket” means Taaha, Gary &amp; Naveen, and Sahit all miss the wildcard; if one grabs it, remove that team before finding the bottom two. Week 14 win/loss paths below assume decisive games unless noted. On a tie, rank by win percentage before PF; an 8–5–1 record beats 8–6, and 7–6–1 beats 7–7.</p>
+      <p className="afl13-fine">PF gaps are cumulative through Week 13. The ticker skips swings over 120 points; matching a listed gap only ties on PF. “Normal bracket” means Taaha, Gary &amp; Naveen, and Sahit all miss the wildcard; if one grabs it, remove that team before finding the bottom two. Week 14 win/loss paths below assume decisive games unless noted. On a tie, rank by win percentage before PF; an 8–5–1 record beats 8–6, and 7–6–1 beats 7–7.</p>
       <nav className="afl13-team-nav" aria-label="Jump to your rooting guide">{standings.map(t=><a key={t.id} href={`#root-team-${t.id}`}>{t.manager}</a>)}</nav>
       <div className="afl13-guide-grid">{standings.map(t=>{
         const c = guide[t.id];
         return <article className="afl13-guide" key={t.id} id={`root-team-${t.id}`}>
           <div className="afl13-guide-meta"><span>{c.lane}</span><span>{record(t)} · {score(t.pf)} PF</span></div>
           <h3>{t.manager}</h3><p className="afl13-team-name">{t.teamName}</p><p className="afl13-hook">{c.hook}</p>
-          <p><strong>Root for:</strong> {c.plan}</p><p><strong>If it breaks the other way:</strong> {c.watch}</p><p className="afl13-pf"><strong>Points ticker:</strong> {c.points}</p>
+          <p><strong>Root for:</strong> {c.plan}</p><p><strong>If it breaks the other way:</strong> {c.watch}</p>{c.points && <p className="afl13-pf"><strong>Points ticker:</strong> {c.points}</p>}
         </article>;
       })}</div>
     </section>
