@@ -16,7 +16,39 @@ const biggest = [2,0,1,3,4,5];
 const tradeStandings = [...tradeLedger.teams].sort((a,b)=>b.net-a.net);
 const hammer = tradeStandings[0];
 const nail = tradeStandings[tradeStandings.length-1];
-const swing = tradeLedger.trades.flatMap(t=>t.sides.map(s=>({trade:t, side:s}))).sort((a,b)=>b.side.net-a.side.net)[0];
+
+const rankedDeals = tradeLedger.trades
+  .map(trade => ({trade, impact: Math.max(...trade.sides.map(side => Math.abs(side.net)))}))
+  .sort((a,b) => b.impact - a.impact || b.trade.date.localeCompare(a.trade.date) || a.trade.id.localeCompare(b.trade.id));
+const featuredCount = 3;
+
+const TradeCard = ({deal, rank}: {deal: typeof rankedDeals[number]; rank: number}) => {
+  const {trade, impact} = deal;
+  const sides = [...trade.sides].sort((a,b)=>b.net-a.net);
+  return <article className="afl13-deal" data-impact={impact}>
+    <details className="afl13-deal-card">
+      <summary>
+        <span className="afl13-deal-rank">#{rank}</span>
+        <span className="afl13-deal-names"><strong>{name(sides[0].rosterId)} vs. {name(sides[1].rosterId)}</strong>
+          <small>{impact > 0 ? `${name(sides[0].rosterId)} won the deal` : 'Even'} · {tradeDate(trade.date)}</small>
+        </span>
+        <span className="afl13-deal-impact"><strong>{score(impact)}</strong><small>pt swing</small></span>
+      </summary>
+      <div className="afl13-deal-body">
+        <p className="afl13-fine">{trade.week ? `Week ${trade.week}` : 'Preseason'}</p>
+        <div className="afl13-deal-sides">{sides.map(side=><div key={side.rosterId}>
+          <h4>{name(side.rosterId)} · {side.net>0?'Hammer':side.net<0?'Nail':'Even'}</h4>
+          <dl className="afl13-deal-totals">
+            <div><dt>In</dt><dd>{score(side.points)}</dd></div>
+            <div><dt>Out</dt><dd>{score(side.points - side.net)}</dd></div>
+            <div><dt>Net</dt><dd>{delta(side.net)}</dd></div>
+          </dl>
+          <ul>{side.incoming.map((x,i)=><li key={i}><span>{x.name}</span>{x.points!==null && <b>{score(x.points)}</b>}</li>)}</ul>
+        </div>)}</div>
+      </div>
+    </details>
+  </article>;
+};
 
 const Week13RecapNewsletter: React.FC = () => (
   <main className="week-one-issue week-three-issue afl-week13" id="issue-top"><div className="week-one-paper">
@@ -92,21 +124,25 @@ const Week13RecapNewsletter: React.FC = () => (
     </section>
     <section className="week-one-section" id="trade-ledger" aria-labelledby="w13-trade-title">
       <div className="week-one-section-heading"><p className="week-one-kicker">07 / Trade deadline report</p><h2 id="w13-trade-title">Hammer vs. Nail</h2></div>
-      <p>Who got the points that actually hit the scoreboard? Hammer means positive net starter points through Week {tradeLedger.throughWeek}; Nail means negative. This grades what the trades delivered so far, not who wins in the long run.</p>
-      {hammer && nail && swing && <div className="afl13-scorestrip afl13-trade-strip">
-        <div><span>Biggest hammer</span><strong>{delta(hammer.net)}</strong><small>{name(hammer.rosterId)} · net across all deals</small></div>
-        <div><span>Biggest nail</span><strong>{delta(nail.net)}</strong><small>{name(nail.rosterId)} · net across all deals</small></div>
-        <div><span>Biggest single hit</span><strong>{delta(swing.side.net)}</strong><small>{name(swing.side.rosterId)} · {tradeDate(swing.trade.date)}</small></div>
+      <p>Actual starter points through Week {tradeLedger.throughWeek}. Hammer = net gain; Nail = net loss.</p>
+      {hammer && nail && <div className="afl13-scorestrip afl13-trade-strip">
+        <div><span>Biggest hammer</span><strong>{delta(hammer.net)}</strong><small>{name(hammer.rosterId)} · season net</small></div>
+        <div><span>Biggest nail</span><strong>{delta(nail.net)}</strong><small>{name(nail.rosterId)} · season net</small></div>
       </div>}
-      <ul className="afl13-booth-calls">
+      <div className="afl13-trade-list" id="all-trades">
+        <h3>All {rankedDeals.length} trades, ranked by impact</h3>
+        <p className="afl13-fine">Biggest swings first. Tap a trade for the players and points.</p>
+        <div className="afl13-deals afl13-featured-deals" aria-label="Three biggest trades">{rankedDeals.slice(0, featuredCount).map((deal,i)=><TradeCard key={deal.trade.id} deal={deal} rank={i+1} />)}</div>
+        <details className="afl13-details"><summary>{rankedDeals.length-featuredCount} more trades · biggest to smallest</summary>
+          <div className="afl13-deals afl13-remaining-deals">{rankedDeals.slice(featuredCount).map((deal,i)=><TradeCard key={deal.trade.id} deal={deal} rank={i+featuredCount+1} />)}</div>
+        </details>
+      </div>
+      <div className="afl13-team-totals"><div className="afl13-table-scroll"><table className="afl13-trades"><caption>Season trade scoreboard · starter points</caption><thead><tr><th scope="col">Manager</th><th scope="col">In</th><th scope="col">Out</th><th scope="col">Net</th><th scope="col">Call</th></tr></thead><tbody>{tradeStandings.map(t=><tr key={t.rosterId}><th scope="row">{name(t.rosterId)}</th><td>{score(t.incomingPoints)}</td><td>{score(t.outgoingPoints)}</td><td>{delta(t.net)}</td><td>{!t.tradeCount?'No trades':t.net>0?'Hammer':t.net<0?'Nail':'Even'}</td></tr>)}</tbody></table></div></div>
+      <details className="afl13-details"><summary>Three deals from the booth</summary><ul className="afl13-booth-calls">
         <li><strong>The headliner:</strong> Christian Watson (235.40) and RJ Harvey (74.80) made the Garden’s August swap a 181.20-point win. DJ Moore and TreVeyon Henderson put 129.00 back on GarVeen’s side.</li>
         <li><strong>The rematch with receipts:</strong> Ankith’s eight-player swap with Abhishek is +78.10 so far. Tetairoa McMillan put up 156.90 for the new club; the two managers meet with a playoff berth in play.</li>
         <li><strong>The $5 special:</strong> Pranav J bought Jordan Love for $5 FAAB. That’s 81.46 starter points. Love’s already paid for the concession stand.</li>
-      </ul>
-      <div className="afl13-table-scroll"><table className="afl13-trades"><caption>Season trade scoreboard · starter points</caption><thead><tr><th scope="col">Manager</th><th scope="col">In</th><th scope="col">Out</th><th scope="col">Net</th><th scope="col">Call</th></tr></thead><tbody>{tradeStandings.map(t=><tr key={t.rosterId}><th scope="row">{name(t.rosterId)}</th><td>{score(t.incomingPoints)}</td><td>{score(t.outgoingPoints)}</td><td>{delta(t.net)}</td><td>{!t.tradeCount?'No trades':t.net>0?'Hammer':t.net<0?'Nail':'Even'}</td></tr>)}</tbody></table></div>
-      <details className="afl13-details"><summary>Every trade · {tradeLedger.trades.length} deals</summary>
-      <div className="afl13-deals">{tradeLedger.trades.map(trade=><article key={trade.id}><h3>{trade.sides.map(s=>name(s.rosterId)).join(' / ')}</h3><p className="afl13-fine">{tradeDate(trade.date)} · {trade.week ? `Week ${trade.week}` : 'Preseason'}</p><ul>{trade.sides.map(side=><li key={side.rosterId}><strong>{name(side.rosterId)}:</strong> {side.incoming.map(x=>x.points===null?x.name:`${x.name} ${score(x.points)}`).join(', ') || 'No incoming assets recorded'}. <b>{score(side.points)} in · {score(side.points - side.net)} out · {delta(side.net)} net · {side.net>0?'Hammer':side.net<0?'Nail':'Even'}</b></li>)}</ul></article>)}</div>
-      </details>
+      </ul></details>
       <details className="afl13-details"><summary>Draft-pick moves · separate from the team grades</summary>
         <p className="afl13-fine">Sleeper shows which way the picks moved, but doesn’t preserve full offline packages. These are ownership moves, not additional scored trades.</p>
         <ul>{tradeLedger.draftPickSwaps.map((p,i)=><li key={i}>

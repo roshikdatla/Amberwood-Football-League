@@ -44,3 +44,38 @@
 .afl-week13 .afl13-trade-strip { margin-bottom:1rem; }
 .afl-week13 .afl13-booth-calls { padding-inline-start:1.2rem; line-height:1.5; }
 .afl-week13 .afl13-booth-calls li+li { margin-top:.35rem; }
+
+
+.afl-week13 .afl13-trade-strip { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.afl-week13 .afl13-trade-list { margin-top:1.25rem; scroll-margin-top:110px; }
+.afl-week13 .afl13-trade-list > h3 { margin-bottom:.25rem; }
+.afl-week13 .afl13-deals { display:grid; gap:.4rem; }
+.afl-week13 .afl13-remaining-deals { margin-top:.55rem; }
+.afl-week13 .afl13-deals .afl13-deal { margin:0; padding:0; border:1px solid var(--booth-line); border-radius:.3rem; min-width:0; }
+.afl-week13 .afl13-featured-deals .afl13-deal { background:var(--booth-wash); border-inline-start:4px solid var(--booth-hot); }
+.afl-week13 .afl13-deal-card > summary { display:grid; grid-template-columns:auto minmax(0,1fr) auto auto; align-items:center; gap:.65rem; padding:.55rem .65rem; min-height:44px; cursor:pointer; list-style:none; }
+.afl-week13 .afl13-deal-card > summary::-webkit-details-marker { display:none; }
+.afl-week13 .afl13-deal-card > summary::after { content:'+' / ''; color:var(--booth-hot); font-weight:800; }
+.afl-week13 .afl13-deal-card[open] > summary::after { content:'−' / ''; }
+.afl-week13 .afl13-deal-rank { padding:.16rem .35rem; background:#eadcc7; color:var(--booth-ink); border-radius:.2rem; font-size:.75rem; font-weight:800; }
+.afl-week13 .afl13-deal-names { min-width:0; line-height:1.22; overflow-wrap:anywhere; }
+.afl-week13 .afl13-deal-card small { display:block; color:#664d39; font-size:.75rem; margin-top:.12rem; }
+.afl-week13 .afl13-deal-impact { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; line-height:1.06; }
+.afl-week13 .afl13-featured-deals .afl13-deal-impact strong { font-size:1.35rem; color:var(--booth-hot); }
+.afl-week13 .afl13-deal-body { border-top:1px solid var(--booth-line); padding:.65rem .75rem; }
+.afl-week13 .afl13-deal-sides { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65rem; }
+.afl-week13 .afl13-deal-sides > div { padding:.55rem .65rem; background:#fffcf5; border:1px solid var(--booth-line); }
+.afl-week13 .afl13-deal-sides ul { list-style:none; padding:0; margin:.35rem 0 0; }
+.afl-week13 .afl13-deal-sides li { display:flex; gap:.65rem; justify-content:space-between; padding:.15rem 0; }
+.afl-week13 .afl13-deal-totals { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.25rem; margin:.35rem 0; font-variant-numeric:tabular-nums; }
+.afl-week13 .afl13-deal-totals dt { color:#664d39; font-size:.75rem; }
+.afl-week13 .afl13-deal-totals dd { margin:0; font-weight:700; }
+.afl-week13 .afl13-team-totals { margin-top:1.15rem; }
+@media(max-width:600px) {
+  .afl-week13 .afl13-deal-sides { grid-template-columns:1fr; }
+  .afl-week13 .afl13-deal-card > summary { gap:.38rem; padding:.5rem .4rem; }
+  .afl-week13 .afl13-deal-names { font-size:.88rem; }
+  .afl-week13 .afl13-featured-deals .afl13-deal-impact strong { font-size:1.2rem; }
+  .afl-week13 .afl13-trades :is(td,th) { font-size:.74rem; padding:.32rem .19rem; }
+  .afl-week13 .afl13-trades th[scope=row] { white-space:normal; }
+}

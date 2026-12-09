@@ -48,3 +48,28 @@ test('latest issue is first in the archive and Week 12 remains available', () =>
   expect(container.querySelector('.newsletter-card a')).toHaveAttribute('href','/newsletters/week13-recap');
   expect(container.querySelector('a[href="/newsletters/week12-recap"]')).toBeInTheDocument();
 });
+
+test('features the three biggest net swings and keeps every smaller trade in order', () => {
+  const {container}=render(<Week13RecapNewsletter />);
+  const cards = Array.from(container.querySelectorAll<HTMLElement>('#all-trades .afl13-deal'));
+  const featured = container.querySelectorAll('.afl13-featured-deals .afl13-deal');
+  expect(featured).toHaveLength(3);
+  expect(featured[0].querySelector('summary')).toHaveTextContent('181.20pt swing');
+  expect(featured[0].querySelector('summary')).not.toHaveTextContent('Christian Watson');
+  const leadingDeal = featured[0].querySelector('details')!;
+  expect(leadingDeal.open).toBe(false);
+  leadingDeal.querySelector('summary')!.click();
+  expect(leadingDeal.open).toBe(true);
+  expect(featured[0]).toHaveTextContent('Christian Watson');
+  expect(featured[1]).toHaveTextContent('89.70pt swing');
+  expect(featured[2]).toHaveTextContent('81.80pt swing');
+  expect(cards).toHaveLength(54);
+  const values = cards.map(card => Number(card.dataset.impact));
+  expect(values).toEqual([...values].sort((a,b)=>b-a));
+  expect(cards.at(-1)).toHaveTextContent('0.00pt swing');
+  const other = container.querySelector<HTMLDetailsElement>('#all-trades > details')!;
+  expect(other.open).toBe(false);
+  other.querySelector('summary')!.click();
+  expect(other.open).toBe(true);
+  expect(other.querySelectorAll('.afl13-deal')).toHaveLength(51);
+});
