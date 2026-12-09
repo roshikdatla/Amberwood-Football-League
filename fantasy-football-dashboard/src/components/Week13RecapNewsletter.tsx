@@ -178,6 +178,9 @@ const Week13RecapNewsletter: React.FC = () => (
     <section className="week-one-overview" id="overview" aria-labelledby="w13-overview">
       <p className="week-one-kicker">01 / Opening call</p><h2 id="w13-overview">Fifty on Monday. One week to go.</h2>
       <p className="week-one-lead">Pranav J ran up 50.00 on Monday night to steal a win from Ankith. Sahil’s Jet put up the week’s biggest score and widened his lead in the points race outside the five. And Sahit’s win means all three teams in the basement have a reason to keep both scoreboards on.</p>
+      <figure className="week-one-overview-image">
+        <img src="/week13-recap-cover.png" alt="Week 13 recap cover." decoding="async" />
+      </figure>
       <div className="afl13-scorestrip">
         <div><span>No. 1 seed race</span><strong>2.34</strong><small>PF between Anudeep and Pranav J, both 11–2</small></div>
         <div><span>Points wildcard</span><strong>{score(wildcard[0].pf)}</strong><small>{wildcard[0].manager} leads outside the five</small></div>
