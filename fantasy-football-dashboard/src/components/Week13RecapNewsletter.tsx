@@ -1,11 +1,21 @@
 import React, {useState} from 'react';
 import { forecast, guide, issue, median, mickey, mickeyNote, pairs, previews, recaps, record, score, standings, team, wildcard } from '../data/week13Recap2026';
+import type { RootGroup } from '../data/week13Recap2026';
 import tradeLedger from '../data/week13Trades2026.json';
 import allPointsLedger from '../data/week13TradesAllPoints2026.json';
 import faabLedger from '../data/week13TradesFaabPoints2026.json';
 import './Week1RecapNewsletter.css';
 import './Week3RecapNewsletter.css';
 import './Week13RecapNewsletter.css';
+
+const RootGroups = ({groups}:{groups:RootGroup[]}) => <>{groups.map(({label,join,items})=>
+  <div className="afl13-root-group" key={label ?? items[0]}>
+    {label && <p className="afl13-root-condition">{label}</p>}
+    <ul className="afl13-guide-list">{items.map((item,i)=><li key={item}>
+      {i>0 && join && <strong className="afl13-root-join"> {join} </strong>}{item}
+    </li>)}</ul>
+  </div>
+)}</>;
 
 const sections = [['overview','Overview'],['recaps','Matchup recaps'],['mickey','Mickey of the Week'],['rooting-guide','Rooting guide'],['week-fourteen','Week 14 picks'],['prediction','Final standings prediction'],['trade-ledger','Hammer vs. Nail']];
 const position = (i:number) => String(i+1).padStart(2,'0');
@@ -204,11 +214,11 @@ const Week13RecapNewsletter: React.FC = () => (
           <h3>{t.manager}</h3><p className="afl13-team-name">{t.teamName}</p>
           <div className="afl13-root-block afl13-root-for">
             <h4>Root for</h4>
-            <ul className="afl13-guide-list">{c.for.map(item=><li key={item}>{item}</li>)}</ul>
+            <RootGroups groups={c.for} />
           </div>
           <div className="afl13-root-block afl13-root-against">
             <h4>Root against</h4>
-            <ul className="afl13-guide-list">{c.against.map(item=><li key={item}>{item}</li>)}</ul>
+            <RootGroups groups={c.against} />
           </div>
           {c.points && <div className="afl13-root-block afl13-pf">
             <h4>Points ticker</h4>

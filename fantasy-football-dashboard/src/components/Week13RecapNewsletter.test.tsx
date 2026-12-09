@@ -117,7 +117,21 @@ test('all 12 rooting cards use short labeled bullet lists without taglines', () 
     expect(card.querySelectorAll('.afl13-root-against li').length).toBeGreaterThan(0);
   });
   expect(section.querySelectorAll('#root-team-4 .afl13-pf li')).toHaveLength(2);
-  expect(section.querySelector('#root-team-4 .afl13-root-for')).toHaveTextContent('Roshik over Abhiram');
+  expect(section.querySelector('#root-team-4 .afl13-root-for')).toHaveTextContent('AND Roshik beats Abhiram');
+});
+
+test('rooting paths show conjunctions, alternatives, and fallback conditions on their own lines', () => {
+  const {container}=render(<Week13RecapNewsletter />);
+  const path=(id:number,side:string)=>container.querySelector('#root-team-'+id+' .afl13-root-'+side)!;
+  expect(path(4,'for').querySelector('li:nth-child(2) .afl13-root-join')).toHaveTextContent('AND');
+  expect(path(4,'against').querySelector('li:nth-child(2) .afl13-root-join')).toHaveTextContent('OR');
+  const pranav=path(7,'for').querySelectorAll('.afl13-root-group');
+  expect(pranav[0]).toHaveTextContent('OR Tie Anudeep.');
+  expect(pranav[1]).toHaveTextContent('If you lose: the clean fallback');
+  expect(pranav[1]).toHaveTextContent('AND Sahil beats Aditya.');
+  Object.values(guide).forEach(card=>[...card.for,...card.against].forEach(group=>{
+    expect(Boolean(group.join)).toBe(group.items.length>1);
+  }));
 });
 
 test('rooting guide keeps the actionable point gaps and hides swings over 120', () => {
