@@ -1,20 +1,25 @@
 .afl-week13 { --booth-line:#d8c8b0; --booth-ink:#332419; --booth-hot:#953718; --booth-wash:#f8efdf; }
 .afl-week13 section, .afl-week13 article { scroll-margin-top: 1rem; }
-.afl-week13 .afl13-scorestrip, .afl-week13 .afl13-guide-grid, .afl-week13 .afl13-rules { display:grid; gap:.8rem; }
+.afl-week13 .afl13-scorestrip, .afl-week13 .afl13-guide-grid { display:grid; gap:.8rem; }
 .afl-week13 .afl13-scorestrip { grid-template-columns:repeat(3,minmax(0,1fr)); margin-top:1.15rem; }
 .afl-week13 .afl13-scorestrip > div { display:flex; flex-direction:column; gap:.2rem; padding:.8rem .9rem; border-top:3px solid var(--booth-hot); background:var(--booth-wash); }
 .afl-week13 .afl13-scorestrip span, .afl-week13 .afl13-guide-meta { font-family:system-ui,sans-serif; font-weight:700; }
 .afl-week13 .afl13-scorestrip strong { font-size:clamp(1.35rem,3vw,2.35rem); line-height:1.09; font-variant-numeric:tabular-nums; }
 .afl-week13 .afl13-scorestrip small { line-height:1.35; font-size:.87rem; }
 .afl-week13 .afl13-jump { margin-bottom:0; font-weight:700; }
-.afl-week13 .afl13-guide-grid, .afl-week13 .afl13-rules { grid-template-columns:repeat(2,minmax(0,1fr)); }
-.afl-week13 .afl13-rules article { background:var(--booth-wash); border:1px solid var(--booth-line); padding:1rem; }
-.afl-week13 .afl13-rules h3, .afl-week13 .afl13-guide h3, .afl-week13 .afl13-deals h3 { margin:0; color:var(--booth-ink); }
+.afl-week13 .afl13-guide-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.afl-week13 .afl13-guide h3, .afl-week13 .afl13-deals h3 { margin:0; color:var(--booth-ink); }
 .afl-week13 .afl13-guide { border:1px solid var(--booth-line); border-top:3px solid var(--booth-hot); padding:1rem; min-width:0; }
-.afl-week13 .afl13-guide p, .afl-week13 .afl13-rules p { margin:.5rem 0 0; line-height:1.48; }
+.afl-week13 .afl13-guide p { margin:.5rem 0 0; line-height:1.48; }
 .afl-week13 .afl13-guide-meta { display:flex; gap:.4rem; flex-wrap:wrap; justify-content:space-between; font-size:.74rem; color:#743719; margin-bottom:.55rem; }
 .afl-week13 .afl13-guide .afl13-team-name { margin-top:.12rem; font-size:.86rem; color:#664d39; }
-.afl-week13 .afl13-hook { font-style:italic; }
+.afl-week13 .afl13-root-block { margin-top:.7rem; }
+.afl-week13 .afl13-root-block h4 { margin:0 0 .18rem; font:700 .79rem/1.3 system-ui,sans-serif; color:var(--booth-ink); }
+.afl-week13 .afl13-root-for h4 { color:#245738; }
+.afl-week13 .afl13-root-against h4 { color:#903523; }
+.afl-week13 .afl13-guide-list { margin:.15rem 0 0; padding-inline-start:1.2rem; list-style:disc outside; font-size:.93rem; line-height:1.38; }
+.afl-week13 .afl13-guide-list li + li { margin-top:.22rem; }
+.afl-week13 .afl13-guide-rules .afl13-guide-list { margin-top:.55rem; }
 .afl-week13 .afl13-guide .afl13-pf { background:var(--booth-wash); border-inline-start:2px solid var(--booth-hot); padding:.6rem; }
 .afl-week13 .afl13-team-nav { display:flex; gap:.4rem; flex-wrap:wrap; margin:1rem 0; }
 .afl-week13 .afl13-team-nav a { border:1px solid var(--booth-line); padding:.27rem .55rem; border-radius:.2rem; font-size:.88rem; }
@@ -35,7 +40,7 @@
 .afl-week13 .afl13-deals article { border-top:1px solid var(--booth-line); margin-top:.65rem; padding-top:.65rem; }
 .afl-week13 .afl13-deals p, .afl-week13 .afl13-deals ul { margin:.2rem 0; }
 @media(max-width:650px) {
-  .afl-week13 .afl13-guide-grid, .afl-week13 .afl13-rules { grid-template-columns:1fr; }
+  .afl-week13 .afl13-guide-grid { grid-template-columns:1fr; }
   .afl-week13 .afl13-scorestrip { gap:.35rem; }
   .afl-week13 .afl13-scorestrip > div { padding:.45rem .35rem; }
   .afl-week13 .afl13-scorestrip span { font-size:.71rem; }

@@ -102,6 +102,23 @@ test('compares all rostered scoring and actual starter scoring without changing 
 });
 
 
+test('all 12 rooting cards use short labeled bullet lists without taglines', () => {
+  const {container}=render(<Week13RecapNewsletter />);
+  const section=container.querySelector('#rooting-guide')!;
+  expect(section.querySelector('.week-one-kicker, .afl13-hook')).not.toBeInTheDocument();
+  expect(section.querySelector('details')!.open).toBe(false);
+  const cards=Array.from(section.querySelectorAll('.afl13-guide'));
+  expect(cards).toHaveLength(12);
+  cards.forEach(card=>{
+    expect(card.querySelector('.afl13-root-for h4')).toHaveTextContent('Root for');
+    expect(card.querySelector('.afl13-root-against h4')).toHaveTextContent('Root against');
+    expect(card.querySelectorAll('.afl13-root-for li').length).toBeGreaterThan(0);
+    expect(card.querySelectorAll('.afl13-root-against li').length).toBeGreaterThan(0);
+  });
+  expect(section.querySelectorAll('#root-team-4 .afl13-pf li')).toHaveLength(2);
+  expect(section.querySelector('#root-team-4 .afl13-root-for')).toHaveTextContent('Roshik over Abhiram');
+});
+
 test('rooting guide keeps the actionable point gaps and hides swings over 120', () => {
   const {container}=render(<Week13RecapNewsletter />);
   const ankith=container.querySelector('#root-team-4 .afl13-pf')!;
