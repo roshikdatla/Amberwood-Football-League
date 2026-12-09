@@ -1,6 +1,7 @@
-import React from 'react';
+import React, {useState} from 'react';
 import { forecast, guide, issue, median, mickey, mickeyNote, pairs, previews, recaps, record, score, standings, team, wildcard } from '../data/week13Recap2026';
 import tradeLedger from '../data/week13Trades2026.json';
+import allPointsLedger from '../data/week13TradesAllPoints2026.json';
 import './Week1RecapNewsletter.css';
 import './Week3RecapNewsletter.css';
 import './Week13RecapNewsletter.css';
@@ -13,16 +14,26 @@ const dateUTC = new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',tim
 const tradeDate = (iso:string)=>dateUTC.format(new Date(iso));
 const delta = (v:number)=>v === 0 ? '0.00' : `${v > 0 ? '+' : '−'}${score(Math.abs(v))}`;
 const biggest = [2,0,1,3,4,5];
-const tradeStandings = [...tradeLedger.teams].sort((a,b)=>b.net-a.net);
-const hammer = tradeStandings[0];
-const nail = tradeStandings[tradeStandings.length-1];
-
-const rankedDeals = tradeLedger.trades
-  .map(trade => ({trade, impact: Math.max(...trade.sides.map(side => Math.abs(side.net)))}))
-  .sort((a,b) => b.impact - a.impact || b.trade.date.localeCompare(a.trade.date) || a.trade.id.localeCompare(b.trade.id));
+type TradeMode = 'all' | 'starts';
+const allSides: Record<string, Record<string, {points:number; net:number; players:Record<string, number>}>> = allPointsLedger.sides;
+const tradeBoards = (['all','starts'] as const).reduce((boards,mode)=>{
+  const trades = tradeLedger.trades.map(trade => {
+    if (mode === 'starts') return trade;
+    return {...trade, sides:trade.sides.map(side=>{
+      const full=allSides[trade.id][side.rosterId];
+      return {...side, points:full.points, net:full.net,
+        incoming:side.incoming.map(p=>({...p,points:p.playerId ? full.players[p.playerId] : null}))};
+    })};
+  });
+  const standings = tradeLedger.teams.map(t=>mode==='starts'?t:{...t,...allPointsLedger.teams.find(x=>x.rosterId===t.rosterId)!})
+    .sort((a,b)=>b.net-a.net);
+  const deals = trades.map(trade=>({trade,impact:Math.max(...trade.sides.map(side=>Math.abs(side.net)))}))
+    .sort((a,b)=>b.impact-a.impact || b.trade.date.localeCompare(a.trade.date) || a.trade.id.localeCompare(b.trade.id));
+  return {...boards,[mode]:{standings,deals}};
+},{ } as Record<TradeMode,{standings:typeof tradeLedger.teams;deals:{trade:typeof tradeLedger.trades[number];impact:number}[]}>);
 const featuredCount = 3;
 
-const TradeCard = ({deal, rank}: {deal: typeof rankedDeals[number]; rank: number}) => {
+const TradeCard = ({deal, rank}: {deal: typeof tradeBoards.all.deals[number]; rank: number}) => {
   const {trade, impact} = deal;
   const sides = [...trade.sides].sort((a,b)=>b.net-a.net);
   return <article className="afl13-deal" data-impact={impact}>
@@ -48,6 +59,56 @@ const TradeCard = ({deal, rank}: {deal: typeof rankedDeals[number]; rank: number
       </div>
     </details>
   </article>;
+};
+
+const TradeSection: React.FC = () => {
+  const [mode,setMode] = useState<TradeMode>('all');
+  const {standings:tradeStandings,deals:rankedDeals} = tradeBoards[mode];
+  const hammer = tradeStandings[0];
+  const nail = tradeStandings[tradeStandings.length-1];
+  return (
+    <section className="week-one-section" id="trade-ledger" aria-labelledby="w13-trade-title">
+      <div className="week-one-section-heading"><p className="week-one-kicker">07 / Trade deadline report</p><h2 id="w13-trade-title">Hammer vs. Nail</h2></div>
+      <div id="all-trades" className="afl13-trade-controls">
+        <div className="afl13-trade-toggle" role="group" aria-label="Trade scoring view">
+          <button type="button" aria-pressed={mode==='all'} onClick={()=>setMode('all')}>All Points</button>
+          <button type="button" aria-pressed={mode==='starts'} onClick={()=>setMode('starts')}>Starter Points</button>
+        </div>
+        <p className="afl13-fine" aria-live="polite">{mode==='all'?'Starters and bench. Shows the scoring each trade brought onto the roster.':'Starters only. Shows what actually hit the matchup scoreboard.'} Through Week {tradeLedger.throughWeek}.</p>
+      </div>
+      <p className="afl13-fine afl13-compare-callout"><strong>Same deal, two scoreboards:</strong> Kyle Monangai scored 0.00 as a starter for Pranav J, but 82.50 including the bench. Ankith’s season trade net goes from +122.72 in starts to +7.26 in all points.</p>
+      {hammer && nail && <div className="afl13-scorestrip afl13-trade-strip">
+        <div><span>Biggest hammer</span><strong>{delta(hammer.net)}</strong><small>{name(hammer.rosterId)} · season net</small></div>
+        <div><span>Biggest nail</span><strong>{delta(nail.net)}</strong><small>{name(nail.rosterId)} · season net</small></div>
+      </div>}
+      <div className="afl13-trade-list" id="ranked-deals">
+        <h3>All {rankedDeals.length} trades, ranked by impact</h3>
+        <p className="afl13-fine">Biggest swings first. Tap a trade for the players and points.</p>
+        <div className="afl13-deals afl13-featured-deals" aria-label="Three biggest trades">{rankedDeals.slice(0, featuredCount).map((deal,i)=><TradeCard key={deal.trade.id} deal={deal} rank={i+1} />)}</div>
+        <details className="afl13-details"><summary>{rankedDeals.length-featuredCount} more trades · biggest to smallest</summary>
+          <div className="afl13-deals afl13-remaining-deals">{rankedDeals.slice(featuredCount).map((deal,i)=><TradeCard key={deal.trade.id} deal={deal} rank={i+featuredCount+1} />)}</div>
+        </details>
+      </div>
+      <div className="afl13-team-totals"><div className="afl13-table-scroll"><table className="afl13-trades"><caption>Season trade scoreboard · {mode==='all'?'all points':'starter points'}</caption><thead><tr><th scope="col">Manager</th><th scope="col">In</th><th scope="col">Out</th><th scope="col">Net</th><th scope="col">Call</th></tr></thead><tbody>{tradeStandings.map(t=><tr key={t.rosterId}><th scope="row">{name(t.rosterId)}</th><td>{score(t.incomingPoints)}</td><td>{score(t.outgoingPoints)}</td><td>{delta(t.net)}</td><td>{!t.tradeCount?'No trades':t.net>0?'Hammer':t.net<0?'Nail':'Even'}</td></tr>)}</tbody></table></div></div>
+      <details className="afl13-details"><summary>Three starter-points deals from the booth</summary><ul className="afl13-booth-calls">
+        <li><strong>The headliner:</strong> Christian Watson (235.40) and RJ Harvey (74.80) made the Garden’s August swap a 181.20-point win. DJ Moore and TreVeyon Henderson put 129.00 back on GarVeen’s side.</li>
+        <li><strong>The rematch with receipts:</strong> Ankith’s eight-player swap with Abhishek is +78.10 so far. Tetairoa McMillan put up 156.90 for the new club; the two managers meet with a playoff berth in play.</li>
+        <li><strong>The $5 special:</strong> Pranav J bought Jordan Love for $5 FAAB. That’s 81.46 starter points. Love’s already paid for the concession stand.</li>
+      </ul></details>
+      <details className="afl13-details"><summary>Draft-pick moves · separate from the team grades</summary>
+        <p className="afl13-fine">Sleeper shows which way the picks moved, but doesn’t preserve full offline packages. These are ownership moves, not additional scored trades.</p>
+        <ul>{tradeLedger.draftPickSwaps.map((p,i)=><li key={i}>
+          {p.season} {p.pickNo ? `pick No. ${p.pickNo}` : `round ${p.round}`} ({name(p.originalRosterId)}’s slot): {name(p.fromRosterId)} → {name(p.toRosterId)}
+          {p.name && p.points!==null ? ` · ${p.name}, ${score(p.points)} starter points` : ' · no verified starter-point value'}.
+        </li>)}</ul>
+      </details>
+      <details className="afl13-details"><summary>How we counted it</summary><ul>
+        <li>All Points uses Sleeper’s recorded scoring for each player week, even when the player sat. Starter Points counts only actual starts. Neither uses projections or best-ball lineups.</li>
+        <li>In is what incoming players scored for you. Out is what outgoing players scored for the other side. Net is In minus Out.</li>
+        {tradeLedger.notes.slice(1).map(n=><li key={n}>{n}</li>)}
+      </ul></details>
+    </section>
+  );
 };
 
 const Week13RecapNewsletter: React.FC = () => (
@@ -122,36 +183,7 @@ const Week13RecapNewsletter: React.FC = () => (
         return <li key={t.id}><span>{t.manager}</span><strong>{record(t)}</strong><small className={seed===6?'afl13-wild-badge':undefined}>{badge}</small></li>;
       })}</ol>
     </section>
-    <section className="week-one-section" id="trade-ledger" aria-labelledby="w13-trade-title">
-      <div className="week-one-section-heading"><p className="week-one-kicker">07 / Trade deadline report</p><h2 id="w13-trade-title">Hammer vs. Nail</h2></div>
-      <p>Actual starter points through Week {tradeLedger.throughWeek}. Hammer = net gain; Nail = net loss.</p>
-      {hammer && nail && <div className="afl13-scorestrip afl13-trade-strip">
-        <div><span>Biggest hammer</span><strong>{delta(hammer.net)}</strong><small>{name(hammer.rosterId)} · season net</small></div>
-        <div><span>Biggest nail</span><strong>{delta(nail.net)}</strong><small>{name(nail.rosterId)} · season net</small></div>
-      </div>}
-      <div className="afl13-trade-list" id="all-trades">
-        <h3>All {rankedDeals.length} trades, ranked by impact</h3>
-        <p className="afl13-fine">Biggest swings first. Tap a trade for the players and points.</p>
-        <div className="afl13-deals afl13-featured-deals" aria-label="Three biggest trades">{rankedDeals.slice(0, featuredCount).map((deal,i)=><TradeCard key={deal.trade.id} deal={deal} rank={i+1} />)}</div>
-        <details className="afl13-details"><summary>{rankedDeals.length-featuredCount} more trades · biggest to smallest</summary>
-          <div className="afl13-deals afl13-remaining-deals">{rankedDeals.slice(featuredCount).map((deal,i)=><TradeCard key={deal.trade.id} deal={deal} rank={i+featuredCount+1} />)}</div>
-        </details>
-      </div>
-      <div className="afl13-team-totals"><div className="afl13-table-scroll"><table className="afl13-trades"><caption>Season trade scoreboard · starter points</caption><thead><tr><th scope="col">Manager</th><th scope="col">In</th><th scope="col">Out</th><th scope="col">Net</th><th scope="col">Call</th></tr></thead><tbody>{tradeStandings.map(t=><tr key={t.rosterId}><th scope="row">{name(t.rosterId)}</th><td>{score(t.incomingPoints)}</td><td>{score(t.outgoingPoints)}</td><td>{delta(t.net)}</td><td>{!t.tradeCount?'No trades':t.net>0?'Hammer':t.net<0?'Nail':'Even'}</td></tr>)}</tbody></table></div></div>
-      <details className="afl13-details"><summary>Three deals from the booth</summary><ul className="afl13-booth-calls">
-        <li><strong>The headliner:</strong> Christian Watson (235.40) and RJ Harvey (74.80) made the Garden’s August swap a 181.20-point win. DJ Moore and TreVeyon Henderson put 129.00 back on GarVeen’s side.</li>
-        <li><strong>The rematch with receipts:</strong> Ankith’s eight-player swap with Abhishek is +78.10 so far. Tetairoa McMillan put up 156.90 for the new club; the two managers meet with a playoff berth in play.</li>
-        <li><strong>The $5 special:</strong> Pranav J bought Jordan Love for $5 FAAB. That’s 81.46 starter points. Love’s already paid for the concession stand.</li>
-      </ul></details>
-      <details className="afl13-details"><summary>Draft-pick moves · separate from the team grades</summary>
-        <p className="afl13-fine">Sleeper shows which way the picks moved, but doesn’t preserve full offline packages. These are ownership moves, not additional scored trades.</p>
-        <ul>{tradeLedger.draftPickSwaps.map((p,i)=><li key={i}>
-          {p.season} {p.pickNo ? `pick No. ${p.pickNo}` : `round ${p.round}`} ({name(p.originalRosterId)}’s slot): {name(p.fromRosterId)} → {name(p.toRosterId)}
-          {p.name && p.points!==null ? ` · ${p.name}, ${score(p.points)} starter points` : ' · no verified starter-point value'}.
-        </li>)}</ul>
-      </details>
-      <details className="afl13-details"><summary>How we counted it</summary><ul>{tradeLedger.notes.map(n=><li key={n}>{n}</li>)}</ul></details>
-    </section>
+    <TradeSection />
     <footer className="week-one-footer">
       <p>League snapshot: {localCutoff} ET. <a href={issue.sources.w13}>Week 13 results</a> · <a href={issue.sources.w14}>Week 14 fixtures</a> · <a href="https://www.nfl.com/schedules/2026/by-week/week-14">NFL Week 14 schedule</a> · <a href="https://support.sleeper.com/en/articles/2203518-how-do-playoff-teams-get-determined">Sleeper standings tiebreakers</a>.</p>
       <p>Injury checks: <a href="https://www.detroitlions.com/news/key-questions-what-are-the-injury-updates-coming-out-of-sunday-s-win-over-falcons-sewell-gibbs-wagner">Lions</a> · <a href="https://www.commanders.com/news/final-thoughts-positive-updates-on-jayden-daniels">Commanders</a> · <a href="https://www.chicagobears.com/news/injury-update">Bears</a> · <a href="https://www.jaguars.com/news/in-and-out-2026-week-13-washington-strange-and-tuten-inactive-for-jaguars-vs-bears">Jaguars</a>. Monday recap: <a href="https://www.seahawks.com/news/seahawks-208-rushing-yards-against-cowboys-leads-to-dominant-win-on-monday-night">Seahawks game report</a>.</p>

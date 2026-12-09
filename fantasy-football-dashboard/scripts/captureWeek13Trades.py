@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Capture the 2026 Amberwood Week 13 trade ledger (read-only Sleeper/ESPN APIs).
 
-Usage: python3 scripts/captureWeek13Trades.py > src/data/week13Trades2026.json
+Usage:
+  python3 scripts/captureWeek13Trades.py > src/data/week13Trades2026.json
+  python3 scripts/captureWeek13Trades.py --all-points > src/data/week13TradesAllPoints2026.json
 A transaction contributes actual Sleeper starter points only during its continuous
 recipient ownership stint. A drop or trade closes the stint; later pickups never
 reopen it. Draft-slot value is displayed separately from transaction net.
@@ -177,6 +179,9 @@ def capture():
                 points[key] += score(raw)
                 scoring_weeks[key].append(week)
 
+    if '--all-points' in sys.argv:
+        return all_points_ledger(data, trade_rows, history, starts, ends, kickoff, players, name, points, scoring_weeks, ids)
+
     team = {rid: {'rosterId': rid, 'incomingPoints': Decimal(), 'outgoingPoints': Decimal(), 'tradeCount': 0} for rid in ids}
     trade_output = []
     for tid, t in sorted(trade_rows.items(), key=lambda item: (posted(item[1]), item[0]), reverse=True):
@@ -253,9 +258,93 @@ def capture():
     }
 
 
+def all_points_ledger(data, trades, history, starts, ends, kickoff, players, name, starter_points, starter_weeks, ids):
+    """Use Sleeper's per-player league scoring and roster ownership at kickoff."""
+    trade_ids = set(trades)
+    touched = {pid for t in trades.values() for pid in (t['adds'] or {})}
+    points = defaultdict(Decimal)
+    appearances = {}
+    unattributed = []
+    missing = []
+    for week in range(1, WEEK + 1):
+        week_scores = {}
+        for row in data[f'm{week}']:
+            assert set(row['players']) == set(row['players_points']), (week, row['roster_id'])
+            for pid, value in row['players_points'].items():
+                if pid not in touched:
+                    continue
+                value = score(value)
+                assert pid not in week_scores or week_scores[pid] == value, (week, pid)
+                week_scores[pid] = value
+            for pid, value in zip(row['starters'], row['starters_points']):
+                if pid in touched:
+                    assert score(row['players_points'][pid]) == score(value), (week, pid)
+        for pid in sorted(touched):
+            hist = history[pid]
+            if not hist:
+                continue
+            team_code = players.get(pid, {}).get('team') or (pid if (week,pid) in kickoff else None)
+            game_start = kickoff.get((week, NFL_ALIASES.get(team_code, team_code)))
+            pre = next((e for e in reversed(hist) if e[0] <= starts[week]), None)
+            mid = [e for e in hist if starts[week] < e[0] <= ends[week]]
+            if game_start is None and mid and week_scores.get(pid) and any(e and e[1] in trade_ids for e in [pre,*mid]):
+                unattributed.append({'week':week,'player':name(pid),'points':as_number(week_scores[pid])})
+                continue
+            ts = game_start if game_start is not None else starts[week]
+            entry = next((e for e in reversed(hist) if e[0] <= ts), None)
+            if not entry or entry[1] not in trade_ids:
+                continue
+            _, tid, rid, _ = entry
+            if pid not in week_scores:
+                if game_start is not None:
+                    missing.append({'week':week,'player':name(pid),'rosterId':rid,'tradeId':tid})
+                continue
+            key = (week,pid)
+            assert key not in appearances
+            appearances[key] = (tid,rid,pid)
+            points[tid,rid,pid] += week_scores[pid]
+
+    # Preserve scores credited to real starters: the all-points difference
+    # comes from non-starts, not relabeling, duplicating or dropping a start.
+    for key in starter_points:
+        if key[0] in trade_ids:
+            for week in starter_weeks[key]:
+                assert appearances.get((week,key[2])) == key, ('Starter ownership mismatch',week,key)
+
+    deal_scores = {}
+    team_in = defaultdict(Decimal)
+    team_out = defaultdict(Decimal)
+    for tid, t in trades.items():
+        participants = sorted(set(t['roster_ids']))
+        assert len(participants) == 2
+        totals = {rid: sum((points[tid,rid,pid] for pid,owner in (t['adds'] or {}).items() if owner == rid),Decimal()) for rid in participants}
+        deal_scores[tid] = {}
+        for rid in participants:
+            other = next(x for x in participants if x != rid)
+            deal_scores[tid][rid] = {
+                'points': as_number(totals[rid]),
+                'net': as_number(totals[rid]-totals[other]),
+                'players': {pid:as_number(points[tid,rid,pid]) for pid,owner in (t['adds'] or {}).items() if owner == rid},
+            }
+            team_in[rid] += totals[rid]
+            team_out[rid] += totals[other]
+    assert sum(team_in.values()) == sum(team_out.values())
+    return {
+        'throughWeek': WEEK,
+        'sides': deal_scores,
+        'teams': [{'rosterId':rid,'incomingPoints':as_number(team_in[rid]),'outgoingPoints':as_number(team_out[rid]),'net':as_number(team_in[rid]-team_out[rid])} for rid in ids],
+        'playerWeeks': len(appearances),
+        'unattributed': unattributed,
+        'withoutMatchupScore': missing,
+    }
+
+
 if __name__ == '__main__':
     result = capture()
     print(json.dumps(result, ensure_ascii=False, separators=(',', ':')))
+    if '--all-points' in sys.argv:
+        print(f"{len(result['sides'])} trades, {result['playerWeeks']} scored player-weeks; {len(result['unattributed'])} unresolved; {len(result['withoutMatchupScore'])} without a weekly matchup score.", file=sys.stderr)
+        sys.exit()
     print(f"{len(result['trades'])} trades; {len(result['draftPickSwaps'])} pick ownership rows; "
           f"{len(result['unresolved'])} starter ownership exceptions.", file=sys.stderr)
 

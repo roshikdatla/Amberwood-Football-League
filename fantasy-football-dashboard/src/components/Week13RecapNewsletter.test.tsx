@@ -1,11 +1,12 @@
 import '@testing-library/jest-dom';
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 import CurrentSeasonNewsletterCollection from './CurrentSeasonNewsletterCollection';
 import Week13RecapNewsletter from './Week13RecapNewsletter';
 import { activeSeason } from '../config/seasons';
 import { forecast, guide, issue, mickey, pairs, previews, teams } from '../data/week13Recap2026';
 import ledger from '../data/week13Trades2026.json';
+import allLedger from '../data/week13TradesAllPoints2026.json';
 
 test('main card renders six finals, all 12 rooting cards and the full forecast', () => {
   const {container} = render(<Week13RecapNewsletter />);
@@ -51,7 +52,8 @@ test('latest issue is first in the archive and Week 12 remains available', () =>
 
 test('features the three biggest net swings and keeps every smaller trade in order', () => {
   const {container}=render(<Week13RecapNewsletter />);
-  const cards = Array.from(container.querySelectorAll<HTMLElement>('#all-trades .afl13-deal'));
+  fireEvent.click(screen.getByRole('button',{name:'Starter Points'}));
+  const cards = Array.from(container.querySelectorAll<HTMLElement>('#ranked-deals .afl13-deal'));
   const featured = container.querySelectorAll('.afl13-featured-deals .afl13-deal');
   expect(featured).toHaveLength(3);
   expect(featured[0].querySelector('summary')).toHaveTextContent('181.20pt swing');
@@ -67,9 +69,31 @@ test('features the three biggest net swings and keeps every smaller trade in ord
   const values = cards.map(card => Number(card.dataset.impact));
   expect(values).toEqual([...values].sort((a,b)=>b-a));
   expect(cards.at(-1)).toHaveTextContent('0.00pt swing');
-  const other = container.querySelector<HTMLDetailsElement>('#all-trades > details')!;
+  const other = container.querySelector<HTMLDetailsElement>('#ranked-deals > details')!;
   expect(other.open).toBe(false);
   other.querySelector('summary')!.click();
   expect(other.open).toBe(true);
   expect(other.querySelectorAll('.afl13-deal')).toHaveLength(51);
+});
+
+
+test('compares all rostered scoring and actual starter scoring without changing trade coverage', () => {
+  const {container}=render(<Week13RecapNewsletter />);
+  const all=screen.getByRole('button',{name:'All Points'});
+  const starter=screen.getByRole('button',{name:'Starter Points'});
+  const teamRow=()=>Array.from(container.querySelectorAll('.afl13-trades tbody tr')).find(row=>row.querySelector('th')?.textContent==='Ankith');
+  const impact=()=>container.querySelector('.afl13-featured-deals article')?.getAttribute('data-impact');
+  expect(all).toHaveAttribute('aria-pressed','true');
+  expect(impact()).toBe('171.1');
+  expect(teamRow()).toHaveTextContent('463.04455.78+7.26');
+  fireEvent.click(starter);
+  expect(starter).toHaveAttribute('aria-pressed','true');
+  expect(impact()).toBe('181.2');
+  expect(teamRow()).toHaveTextContent('424.94302.22+122.72');
+  fireEvent.click(all);
+  expect(impact()).toBe('171.1');
+  expect(Object.keys(allLedger.sides)).toHaveLength(54);
+  expect(allLedger.teams.reduce((n,t)=>n+t.net,0)).toBeCloseTo(0,2);
+  expect(allLedger.withoutMatchupScore).toHaveLength(0);
+  expect(allLedger.unattributed).toHaveLength(0);
 });

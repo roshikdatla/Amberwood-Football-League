@@ -79,3 +79,10 @@
   .afl-week13 .afl13-trades :is(td,th) { font-size:.74rem; padding:.32rem .19rem; }
   .afl-week13 .afl13-trades th[scope=row] { white-space:normal; }
 }
+
+.afl-week13 .afl13-trade-controls { scroll-margin-top:110px; }
+.afl-week13 .afl13-trade-toggle { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.3rem; max-width:25rem; margin:0 0 .55rem; }
+.afl-week13 .afl13-trade-toggle button { background:#fffdf8; color:var(--booth-ink); border:1px solid var(--booth-line); border-radius:.3rem; min-height:44px; cursor:pointer; padding:.35rem .5rem; font:700 .9rem system-ui,sans-serif; }
+.afl-week13 .afl13-trade-toggle button[aria-pressed=true] { background:var(--booth-hot); border-color:var(--booth-hot); color:white; }
+.afl-week13 .afl13-trade-toggle button:focus-visible { outline:3px solid #b77e08; outline-offset:2px; }
+.afl-week13 .afl13-compare-callout { background:var(--booth-wash); border-inline-start:3px solid var(--booth-hot); padding:.55rem .65rem; }
