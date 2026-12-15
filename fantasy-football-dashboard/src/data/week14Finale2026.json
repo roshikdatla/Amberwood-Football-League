@@ -1,0 +1,182 @@
+{
+  "standings": [
+    {
+      "id": 1,
+      "manager": "Anudeep",
+      "team": "Made in Jahmyrica",
+      "wins": 11,
+      "losses": 3,
+      "pf": 2095.38,
+      "week14": 161.48,
+      "allPlay": 112
+    },
+    {
+      "id": 12,
+      "manager": "Pranav J",
+      "team": "pooka koopa troopa\u2019s",
+      "wins": 11,
+      "losses": 3,
+      "pf": 2047.02,
+      "week14": 115.46,
+      "allPlay": 107
+    },
+    {
+      "id": 3,
+      "manager": "Roshik",
+      "team": "Olave Garden",
+      "wins": 9,
+      "losses": 5,
+      "pf": 1785.1,
+      "week14": 127.94,
+      "allPlay": 83
+    },
+    {
+      "id": 7,
+      "manager": "Pranav P",
+      "team": "Super O-Marion Bro",
+      "wins": 8,
+      "losses": 6,
+      "pf": 1987.82,
+      "week14": 162.76,
+      "allPlay": 98
+    },
+    {
+      "id": 4,
+      "manager": "Ankith",
+      "team": "Jeanty Morgan Chase & Co.",
+      "wins": 7,
+      "losses": 7,
+      "pf": 1804.48,
+      "week14": 123.74,
+      "allPlay": 84
+    },
+    {
+      "id": 6,
+      "manager": "Sahil",
+      "team": "J J the Jet Plane",
+      "wins": 6,
+      "losses": 8,
+      "pf": 1922.64,
+      "week14": 139.94,
+      "allPlay": 81
+    },
+    {
+      "id": 10,
+      "manager": "Abhiram",
+      "team": "The Buckster Bo Shough",
+      "wins": 7,
+      "losses": 7,
+      "pf": 1759.52,
+      "week14": 121.5,
+      "allPlay": 73
+    },
+    {
+      "id": 9,
+      "manager": "Aditya",
+      "team": "Cookin Sutton Biryani",
+      "wins": 6,
+      "losses": 8,
+      "pf": 1537.64,
+      "week14": 111.82,
+      "allPlay": 51
+    },
+    {
+      "id": 11,
+      "manager": "Gary & Naveen",
+      "team": "GarVeen",
+      "wins": 5,
+      "losses": 9,
+      "pf": 1680.56,
+      "week14": 157.64,
+      "allPlay": 63
+    },
+    {
+      "id": 2,
+      "manager": "Abhishek",
+      "team": "Zero Dark Purdy",
+      "wins": 5,
+      "losses": 9,
+      "pf": 1506.32,
+      "week14": 86.78,
+      "allPlay": 45
+    },
+    {
+      "id": 8,
+      "manager": "Sahit",
+      "team": "loveland island",
+      "wins": 5,
+      "losses": 9,
+      "pf": 1485.8,
+      "week14": 118.8,
+      "allPlay": 41
+    },
+    {
+      "id": 5,
+      "manager": "Taaha",
+      "team": "Goodfellas",
+      "wins": 4,
+      "losses": 10,
+      "pf": 1832.74,
+      "week14": 134.4,
+      "allPlay": 86
+    }
+  ],
+  "games": {
+    "1": [
+      7,
+      1
+    ],
+    "6": [
+      4,
+      2
+    ],
+    "4": [
+      3,
+      10
+    ],
+    "2": [
+      11,
+      5
+    ],
+    "5": [
+      6,
+      9
+    ],
+    "3": [
+      8,
+      12
+    ]
+  },
+  "playoff": {
+    "games": [
+      [
+        4,
+        7
+      ],
+      [
+        3,
+        6
+      ]
+    ],
+    "byes": [
+      1,
+      12
+    ]
+  },
+  "toilet": {
+    "games": [
+      [
+        9,
+        11
+      ],
+      [
+        2,
+        10
+      ]
+    ],
+    "byes": [
+      5,
+      8
+    ]
+  }
+}

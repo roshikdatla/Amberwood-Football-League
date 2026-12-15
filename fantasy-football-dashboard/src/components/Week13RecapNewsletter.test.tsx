@@ -45,10 +45,11 @@ test('trade ledger balances across deals and teams', () => {
   ledger.trades.forEach(t=>expect(t.sides.reduce((n,s)=>n+s.net,0)).toBeCloseTo(0,2));
 });
 
-test('latest issue is first in the archive and Week 12 remains available', () => {
+test('finale is first in the archive and Weeks 12 and 13 remain available', () => {
   const {container}=render(<CurrentSeasonNewsletterCollection />);
-  expect(activeSeason.latestNewsletterPath).toBe('/newsletters/week13-recap');
-  expect(container.querySelector('.newsletter-card a')).toHaveAttribute('href','/newsletters/week13-recap');
+  expect(activeSeason.latestNewsletterPath).toBe('/newsletters/week14-recap');
+  expect(container.querySelector('.newsletter-card a')).toHaveAttribute('href','/newsletters/week14-recap');
+  expect(container.querySelector('a[href="/newsletters/week13-recap"]')).toBeInTheDocument();
   expect(container.querySelector('a[href="/newsletters/week12-recap"]')).toBeInTheDocument();
 });
 
