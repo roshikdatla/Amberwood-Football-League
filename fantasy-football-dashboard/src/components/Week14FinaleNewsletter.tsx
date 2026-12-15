@@ -85,11 +85,11 @@ export default function Week14FinaleNewsletter(){
    <figure className="finale-trophy-banner"><img src="/newsletters/amberwoods-2026.webp" width="1200" height="800" alt="Illustrated gold football trophy and two medallions under stadium lights" /><figcaption>The hardware and the receipts.</figcaption></figure>
    {awardGroups.map((group,idx)=><React.Fragment key={group.title}>
     <h3 className="finale-award-subtitle">{group.title} <span>{String(group.awards.length).padStart(2,'0')}</span></h3>
-    <div className="finale-grid">{group.awards.map(({title,winner,stat,body,pending})=><article className={`finale-award ${idx===1?'finale-player-award':''} ${pending?'finale-award-pending':''}`} key={title}>
-     <span className="finale-medal" aria-hidden="true">{group.medal}</span><p className="week-one-kicker">{winner}</p><h4>{title}</h4><strong className="finale-stat">{stat}</strong><p>{body}</p>
+    <div className="finale-grid">{group.awards.map(({title,winner,criterion,stat,body,pending})=><article className={`finale-award ${idx===1?'finale-player-award':''} ${pending?'finale-award-pending':''}`} key={title}>
+     <span className="finale-medal" aria-hidden="true">{group.medal}</span><p className="week-one-kicker">{winner}</p><h4>{title}</h4><p className="finale-criterion">{criterion}</p><strong className="finale-stat">{stat}</strong><p>{body}</p>
     </article>)}</div>
    </React.Fragment>)}
-   <p className="finale-method">Through Week 14. All-play compares each weekly score against all 11 opponents. Wire additions include successful claims and direct adds. Draft grades average each pick’s scoring percentile against other drafted players at his position (QB/RB/WR/TE); the bust looks at non-keepers in Rounds 1–3. Trade net counts all points with the receiving team, excluding player-for-FAAB-only deals.</p>
+   <p className="finale-method">Awards cover Weeks 1–14, the full regular season.</p>
   </section>
   <section className="week-one-section" id="toilet-bowl">
    <SectionHeading tag="05 / Pull up a seat" title="The Toilet Bowl" />
