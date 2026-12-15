@@ -55,6 +55,9 @@ export default function Week14FinaleNewsletter(){
   <section className="week-one-overview" aria-labelledby="finale-headline">
    <p className="week-one-kicker">Live from the Amberwood booth</p><h2 id="finale-headline">Six teams left.<br/>One banner.</h2>
    <p className="week-one-lead">The No. 1 seed scored 161.48 and lost. The No. 5 seed got in with a little help from two Packers he doesn’t own. And the No. 6 seed is averaging 160.60 over his last five. Good evening, Amberwood. Who exactly wanted to draw Sahil?</p>
+   <figure className="week-one-overview-image">
+     <img src="/week14-recap-cover.png" alt="Week 14 finale cover." decoding="async" />
+   </figure>
    <div className="finale-stat-strip"><div><b>1.28</b><span>Closest game all season</span></div><div><b>2,095.38</b><span>Anudeep’s league-leading PF</span></div><div><b>1,922.64</b><span>Sahil’s wild-card PF</span></div></div>
   </section>
   <section className="week-one-section" id="field">
