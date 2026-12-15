@@ -58,7 +58,6 @@ export default function Week14FinaleNewsletter(){
    <figure className="week-one-overview-image">
      <img src="/week14-recap-cover.png" alt="Week 14 finale cover." decoding="async" />
    </figure>
-   <div className="finale-stat-strip"><div><b>1.28</b><span>Closest game all season</span></div><div><b>2,095.38</b><span>Anudeep’s league-leading PF</span></div><div><b>1,922.64</b><span>Sahil’s wild-card PF</span></div></div>
   </section>
   <section className="week-one-section" id="field">
    <SectionHeading tag="01 / Cue the introductions" title="Your playoff field." />
