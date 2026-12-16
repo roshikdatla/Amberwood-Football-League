@@ -27,14 +27,14 @@ const entrants = [
 ] as const;
 const playoffPicks = [
  {round:'Week 15 · Opening round',games:[['Sahil','over Roshik','Two Dallas starters are off bye; Sahil averaged 160.60 over the last five.'],['Pranav P','over Ankith','Five-week scoring edge, 157.34 to 120.96. McCaffrey gets the first swing Thursday.']]},
- {round:'Week 16 · Semifinals',games:[['Anudeep','over Sahil','Anudeep averaged a league-best 149.67 and never dipped below 115.'],['Pranav P','over Pranav J','An upset on form: 157.34 over the last five to Pranav J’s 141.73.']]},
+ {round:'Week 16 · Reseeded semifinals',games:[['Anudeep','over Sahil','The No. 1 seed draws No. 6 Sahil in this forecast. Anudeep averaged a league-best 149.67 and never dipped below 115.'],['Pranav P','over Pranav J','An upset on form: 157.34 over the last five to Pranav J’s 141.73.']]},
  {round:'Week 17 · Championship',games:[['Anudeep','over Pranav P','The rematch. Anudeep’s 112–42 all-play record wins the booth’s tiebreaker after that 1.28-point Week 14 loss.']]},
 ];
 const toiletPicks = [
  {round:'Week 15 · Opening round',games:[['Abhiram','over Abhishek','Season scoring favors Abhiram by 18.09 a week. Trey McBride is off bye.'],['Gary & Naveen','over Aditya','GarVeen averaged 126.23 over the last five; Aditya averaged 109.93.']]},
- {round:'Week 16 · Survival forecast',games:[['Abhishek and Aditya','picked to escape','Give us a Purdy rebound and another big night from Cook. That leaves the two bye teams staring at each other.']]},
- {round:'Projected · Draft-pick final',games:[['Gary & Naveen','over Abhiram','Josh Allen, Jonathan Taylor and Amon-Ra St. Brown give GarVeen the edge.']]},
- {round:'Projected · Last-place game',games:[['Taaha','over Sahit','Taaha outscored Sahit by 346.94 this year. For once, the schedule gives him a break. Last place: Sahit.']]},
+ {round:'Week 16 · Reseeded survival games',games:[['Aditya','over Taaha','No. 8 draws No. 12. Give us another big night from James Cook.'],['Abhishek','over Sahit','No. 10 draws No. 11. A Purdy rebound sends Abhishek home safe.']]},
+ {round:'Week 16 · First-pick game',games:[['Gary & Naveen','over Abhiram','Josh Allen, Jonathan Taylor and Amon-Ra St. Brown give GarVeen the edge.']]},
+ {round:'Week 17 · Last-place game',games:[['Taaha','over Sahit','Taaha outscored Sahit by 346.94 this year. For once, the schedule gives him a break. Last place: Sahit.']]},
 ];
 const Forecast=({name,rounds}:{name:string,rounds:typeof playoffPicks})=><article className="finale-bracket"><h3>{name}</h3>{rounds.map(r=><div className="finale-round" key={r.round}><p className="week-one-kicker">{r.round}</p>{r.games.map(([pick,match,why])=><div className="finale-pick" key={pick}><strong>{pick}</strong> <span>{match}</span><p>{why}</p></div>)}</div>)}</article>;
 const cards = [
