@@ -44,7 +44,7 @@ test('shows all 12 teams for each Starting Lineup award in collapsed PPG ranking
  const lineup=container.querySelector('#starting-lineup')?.nextElementSibling as HTMLElement;
  expect(lineup.querySelectorAll('article')).toHaveLength(6);
  expect(within(lineup).getByText('Special Teams Coordinator')).toBeTruthy();
- expect(screen.getByRole('link',{name:'Jump to full team PPG rankings'}).getAttribute('href')).toBe('#starting-lineup');
+ expect(screen.queryByRole('link',{name:'Jump to full team PPG rankings'})).toBeNull();
  const groups=[
   ['QB','Anudeep','22.11'],['RB','Anudeep','45.02'],['WR','Pranav J','44.47'],
   ['TE','Abhiram','19.19'],['FLEX','Anudeep','16.41'],['K/DST','Pranav P','19.39'],

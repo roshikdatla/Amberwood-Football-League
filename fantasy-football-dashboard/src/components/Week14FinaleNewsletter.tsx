@@ -90,7 +90,6 @@ export default function Week14FinaleNewsletter(){
   </section>
   <section className="week-one-section" id="superlatives">
    <SectionHeading tag="04 / Regular-season superlatives" title="The Amberwoods" />
-   <a className="finale-rankings-jump" href="#starting-lineup">Jump to full team PPG rankings <span aria-hidden="true">↓</span></a>
    <figure className="finale-trophy-banner"><img src="/newsletters/amberwoods-2026.webp" width="1200" height="800" alt="Illustrated gold football trophy and two medallions under stadium lights" /><figcaption>The hardware and the receipts.</figcaption></figure>
    {awardGroups.map((group,idx)=><React.Fragment key={group.title}>
     <h3 className="finale-award-subtitle" id={group.title==='The Starting Lineup'?'starting-lineup':undefined}>{group.title} <span>{String(group.awards.length).padStart(2,'0')}</span></h3>
