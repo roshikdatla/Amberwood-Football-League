@@ -45,7 +45,7 @@ const SectionHeading=({tag,title}:{tag:string,title:string})=><div className="we
 const ToiletMatchCards=()=><div className="week-one-previews">{cards.map(([,name,title,body])=><article className="week-one-preview" key={name}><p className="week-one-kicker">{name}</p><h3>{title}</h3><p>{body}</p></article>)}</div>;
 
 const LineupRanking=({position}:{position:keyof typeof lineupRankings})=><details className="finale-lineup-ranking">
- <summary><span>Full {position} rankings</span><span className="finale-ranking-toggle" aria-hidden="true"></span></summary>
+ <summary><span><span className="finale-show-ranking">Show</span><span className="finale-hide-ranking">Hide</span> full {position} rankings</span><span className="finale-ranking-toggle" aria-hidden="true"></span></summary>
  <table aria-label={position+' regular-season PPG rankings'}>
   <thead><tr><th scope="col">Rank</th><th scope="col">Team</th><th scope="col">PPG</th></tr></thead>
   <tbody>{lineupRankings[position].map(([id,cents],idx)=><tr key={id}><td>{idx+1}</td><th scope="row">{team(id).manager}</th><td>{n(cents/1400)}</td></tr>)}</tbody>
@@ -90,6 +90,7 @@ export default function Week14FinaleNewsletter(){
   </section>
   <section className="week-one-section" id="superlatives">
    <SectionHeading tag="04 / Regular-season superlatives" title="The Amberwoods" />
+   <a className="finale-rankings-jump" href="#starting-lineup">Jump to full team PPG rankings <span aria-hidden="true">↓</span></a>
    <figure className="finale-trophy-banner"><img src="/newsletters/amberwoods-2026.webp" width="1200" height="800" alt="Illustrated gold football trophy and two medallions under stadium lights" /><figcaption>The hardware and the receipts.</figcaption></figure>
    {awardGroups.map((group,idx)=><React.Fragment key={group.title}>
     <h3 className="finale-award-subtitle" id={group.title==='The Starting Lineup'?'starting-lineup':undefined}>{group.title} <span>{String(group.awards.length).padStart(2,'0')}</span></h3>
