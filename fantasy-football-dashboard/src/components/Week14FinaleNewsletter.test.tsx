@@ -2,7 +2,7 @@ import React from 'react';
 import {fireEvent,render,screen,within} from '@testing-library/react';
 import Week14FinaleNewsletter from './Week14FinaleNewsletter';
 import issue from '../data/week14Finale2026.json';
-test('separates the wild card, seventeen season awards, and both brackets',()=>{
+test('separates the wild card, fourteen season awards, and both brackets',()=>{
  const {container}=render(<Week14FinaleNewsletter/>);
  expect(issue.standings.map(t=>t.id)).toEqual([1,12,3,7,4,6,10,9,11,2,8,5]);
  expect(within(container.querySelector('#field') as HTMLElement).getByText('No. 6 · Wild card')).toBeTruthy();
@@ -12,13 +12,13 @@ test('separates the wild card, seventeen season awards, and both brackets',()=>{
  expect(within(container.querySelector('#field') as HTMLElement).getAllByText('Championship preview')).toHaveLength(6);
  expect(container.querySelector('#field .week-one-previews')).toBeNull();
  expect(container.querySelectorAll('#recaps article')).toHaveLength(6);
- expect(container.querySelectorAll('#superlatives article')).toHaveLength(17);
+ expect(container.querySelectorAll('#superlatives article')).toHaveLength(14);
  expect(screen.getAllByText('First-round bye',{exact:false})).toHaveLength(2);
  expect(container.querySelectorAll('#predictions .finale-bracket')).toHaveLength(2);
  expect(within(screen.getByText('Wolf on Wall Street').closest('article') as HTMLElement).getByText('Roshik')).toBeTruthy();
  expect(within(screen.getByText('The Refresh Button').closest('article') as HTMLElement).getByText('Abhiram')).toBeTruthy();
  expect(within(screen.getByText('Special Teams Coordinator').closest('article') as HTMLElement).getByText('Pranav P',{selector:'.week-one-kicker'})).toBeTruthy();
- expect(container.querySelectorAll('.finale-criterion')).toHaveLength(17);
+ expect(container.querySelectorAll('.finale-criterion')).toHaveLength(14);
  expect(screen.getByRole('heading',{name:/^The Starting Lineup/})).toBeTruthy();
  for (const [title,winner,stat] of [
   ['QB · The Golden Headset','Anudeep','22.11 PPG'],
@@ -31,6 +31,8 @@ test('separates the wild card, seventeen season awards, and both brackets',()=>{
   expect(card.getByText(winner,{selector:'.week-one-kicker'})).toBeTruthy();
   expect(card.getByText(stat,{exact:false})).toBeTruthy();
  }
+ expect(screen.queryByRole('heading',{name:/^The Season Stories/})).toBeNull();
+ expect(screen.queryByText('Most Improved Team')).toBeNull();
  expect(screen.queryByText('Rookie of the Year')).toBeNull();
  expect(screen.getAllByText('Special Teams Coordinator')).toHaveLength(1);
  expect(screen.queryByText('Worst Draft')).toBeNull();
