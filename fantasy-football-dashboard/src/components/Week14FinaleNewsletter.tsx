@@ -1,6 +1,6 @@
 import React from 'react';
 import issue from '../data/week14Finale2026.json';
-import {awardGroups} from '../data/week14Amberwoods2026';
+import {awardGroups,lineupRankings} from '../data/week14Amberwoods2026';
 import './Week1RecapNewsletter.css';
 import './Week3RecapNewsletter.css';
 import './Week14FinaleNewsletter.css';
@@ -44,6 +44,14 @@ const cards = [
 const SectionHeading=({tag,title}:{tag:string,title:string})=><div className="week-one-section-heading"><p className="week-one-kicker">{tag}</p><h2>{title}</h2></div>;
 const ToiletMatchCards=()=><div className="week-one-previews">{cards.map(([,name,title,body])=><article className="week-one-preview" key={name}><p className="week-one-kicker">{name}</p><h3>{title}</h3><p>{body}</p></article>)}</div>;
 
+const LineupRanking=({position}:{position:keyof typeof lineupRankings})=><details className="finale-lineup-ranking">
+ <summary><span>Full {position} rankings</span><span className="finale-ranking-toggle" aria-hidden="true"></span></summary>
+ <table aria-label={position+' regular-season PPG rankings'}>
+  <thead><tr><th scope="col">Rank</th><th scope="col">Team</th><th scope="col">PPG</th></tr></thead>
+  <tbody>{lineupRankings[position].map(([id,cents],idx)=><tr key={id}><td>{idx+1}</td><th scope="row">{team(id).manager}</th><td>{n(cents/1400)}</td></tr>)}</tbody>
+ </table>
+</details>;
+
 export default function Week14FinaleNewsletter(){
  return <main className="week-one-issue week-three-issue afl-finale" id="issue-top"><div className="week-one-paper">
   <header className="week-one-masthead">
@@ -84,9 +92,9 @@ export default function Week14FinaleNewsletter(){
    <SectionHeading tag="04 / Regular-season superlatives" title="The Amberwoods" />
    <figure className="finale-trophy-banner"><img src="/newsletters/amberwoods-2026.webp" width="1200" height="800" alt="Illustrated gold football trophy and two medallions under stadium lights" /><figcaption>The hardware and the receipts.</figcaption></figure>
    {awardGroups.map((group,idx)=><React.Fragment key={group.title}>
-    <h3 className="finale-award-subtitle">{group.title} <span>{String(group.awards.length).padStart(2,'0')}</span></h3>
-    <div className="finale-grid">{group.awards.map(({title,winner,criterion,stat,body,pending})=><article className={`finale-award ${idx===1?'finale-player-award':''} ${pending?'finale-award-pending':''}`} key={title}>
-     <span className="finale-medal" aria-hidden="true">{group.medal}</span><p className="week-one-kicker">{winner}</p><h4>{title}</h4><p className="finale-criterion">{criterion}</p><strong className="finale-stat">{stat}</strong><p>{body}</p>
+    <h3 className="finale-award-subtitle" id={group.title==='The Starting Lineup'?'starting-lineup':undefined}>{group.title} <span>{String(group.awards.length).padStart(2,'0')}</span></h3>
+    <div className="finale-grid">{group.awards.map(({title,winner,criterion,stat,body,pending,ranking})=><article className={`finale-award ${idx===1?'finale-player-award':''} ${pending?'finale-award-pending':''}`} key={title}>
+     <span className="finale-medal" aria-hidden="true">{group.medal}</span><p className="week-one-kicker">{winner}</p><h4>{title}</h4><p className="finale-criterion">{criterion}</p><strong className="finale-stat">{stat}</strong><p className="finale-award-copy">{body}</p>{ranking&&<LineupRanking position={ranking}/>}
     </article>)}</div>
    </React.Fragment>)}
    <p className="finale-method">Awards cover Weeks 1–14, the full regular season.</p>

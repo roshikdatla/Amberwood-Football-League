@@ -1,5 +1,5 @@
 import React from 'react';
-import {render,screen,within} from '@testing-library/react';
+import {fireEvent,render,screen,within} from '@testing-library/react';
 import Week14FinaleNewsletter from './Week14FinaleNewsletter';
 import issue from '../data/week14Finale2026.json';
 test('separates the wild card, eighteen season awards, and both brackets',()=>{
@@ -17,7 +17,7 @@ test('separates the wild card, eighteen season awards, and both brackets',()=>{
  expect(container.querySelectorAll('#predictions .finale-bracket')).toHaveLength(2);
  expect(within(screen.getByText('Wolf on Wall Street').closest('article') as HTMLElement).getByText('Roshik')).toBeTruthy();
  expect(within(screen.getByText('The Refresh Button').closest('article') as HTMLElement).getByText('Abhiram')).toBeTruthy();
- expect(within(screen.getByText('Special Teams Coordinator').closest('article') as HTMLElement).getByText('Pranav P')).toBeTruthy();
+ expect(within(screen.getByText('Special Teams Coordinator').closest('article') as HTMLElement).getByText('Pranav P',{selector:'.week-one-kicker'})).toBeTruthy();
  expect(container.querySelectorAll('.finale-criterion')).toHaveLength(18);
  expect(screen.getByRole('heading',{name:/^The Starting Lineup/})).toBeTruthy();
  for (const [title,winner,stat] of [
@@ -28,11 +28,39 @@ test('separates the wild card, eighteen season awards, and both brackets',()=>{
   ['FLEX · The Last Word','Anudeep','16.41 combined PPG'],
  ]) {
   const card=within(screen.getByText(title).closest('article') as HTMLElement);
-  expect(card.getByText(winner)).toBeTruthy();
+  expect(card.getByText(winner,{selector:'.week-one-kicker'})).toBeTruthy();
   expect(card.getByText(stat,{exact:false})).toBeTruthy();
  }
  expect(screen.queryByText('Worst Draft')).toBeNull();
  expect(screen.queryByText('Walking Wounded')).toBeNull();
  expect(screen.queryByText('Toilet Bowl Champ')).toBeNull();
  expect(screen.queryByText(/20-10-5/)).toBeNull();
+});
+
+test('shows all 12 teams for each Starting Lineup award in collapsed PPG rankings',()=>{
+ const {container}=render(<Week14FinaleNewsletter/>);
+ const lineup=container.querySelector('#starting-lineup')?.nextElementSibling as HTMLElement;
+ expect(lineup.querySelectorAll('article')).toHaveLength(6);
+ expect(within(lineup).getByText('Special Teams Coordinator')).toBeTruthy();
+ const groups=[
+  ['QB','Anudeep','22.11'],['RB','Anudeep','45.02'],['WR','Pranav J','44.47'],
+  ['TE','Abhiram','19.19'],['FLEX','Anudeep','16.41'],['K/DST','Pranav P','19.39'],
+ ];
+ for (const [label,winner,ppg] of groups) {
+  const summary=within(lineup).getByText('Full '+label+' rankings').closest('summary') as HTMLElement;
+  const details=summary.parentElement as HTMLDetailsElement;
+  expect(details.open).toBe(false);
+  fireEvent.click(summary);
+  expect(details.open).toBe(true);
+  const table=within(details).getByRole('table',{name:label+' regular-season PPG rankings'});
+  const rows=within(table).getAllByRole('row').slice(1);
+  expect(rows).toHaveLength(12);
+  expect(within(rows[0]).getByRole('rowheader',{name:winner})).toBeTruthy();
+  expect(within(rows[0]).getByText(ppg)).toBeTruthy();
+  const scores=rows.map(row=>Number(row.lastElementChild?.textContent));
+  expect(scores).toEqual([...scores].sort((a,b)=>b-a));
+  expect(new Set(rows.map(row=>within(row).getByRole('rowheader').textContent)).size).toBe(12);
+  fireEvent.click(summary);
+  expect(details.open).toBe(false);
+ }
 });

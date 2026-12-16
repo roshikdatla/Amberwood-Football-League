@@ -69,3 +69,19 @@
 }
 
 .afl-finale .finale-award .finale-criterion{margin:6px 0 0;color:#4d5a68;font-size:.86rem;line-height:1.4}
+
+.afl-finale #starting-lineup{scroll-margin-top:20px}
+.afl-finale .finale-award .finale-award-copy{margin:8px 0 0}
+.finale-lineup-ranking{margin-top:14px;border-top:1px solid #dac9a7;color:#263546}
+.finale-lineup-ranking summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;color:#684710;font-weight:750;font-size:.9rem;list-style:none}
+.finale-lineup-ranking summary::-webkit-details-marker{display:none}
+.finale-lineup-ranking summary:focus-visible{outline:2px solid #426884;outline-offset:2px;border-radius:2px}
+.finale-ranking-toggle::before{content:'+';display:block;width:1.4em;text-align:center;font-size:1.15rem;line-height:1}
+.finale-lineup-ranking[open] .finale-ranking-toggle::before{content:'−'}
+.finale-lineup-ranking table{width:100%;border-collapse:collapse;font-size:.85rem;line-height:1.3;margin:0 0 4px}
+.finale-lineup-ranking th,.finale-lineup-ranking td{padding:6px 8px;text-align:left;border-bottom:1px solid #e7dfd1}
+.finale-lineup-ranking thead th{font-size:.72rem;color:#4d5a68;text-transform:uppercase;letter-spacing:.06em}
+.finale-lineup-ranking tbody th{font-weight:650;overflow-wrap:anywhere}
+.finale-lineup-ranking tbody tr:first-child{background:#f4e5c7;color:#422c09}
+.finale-lineup-ranking tr:last-child td,.finale-lineup-ranking tr:last-child th{border-bottom:0}
+.finale-lineup-ranking th:last-child,.finale-lineup-ranking td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
