@@ -8,7 +8,7 @@ import './Week14FinaleNewsletter.css';
 const n=(v:number)=>v.toLocaleString('en-US',{minimumFractionDigits:2, maximumFractionDigits:2});
 const team=(id:number)=>issue.standings.find(t=>t.id===id)!;
 const record=(id:number)=>{const t=team(id);return `${t.wins}–${t.losses}`;};
-const sections=[['field','Playoff field'],['playoff-matchups','Playoff matchups'],['recaps','Week 14 recaps'],['mickey','Mickey of the Week'],['superlatives','Season superlatives'],['toilet-bowl','Toilet Bowl'],['predictions','Bracket predictions'],['standings','Final standings']];
+const sections=[['field','Playoff field'],['week15-matchups','Week 15 matchups'],['recaps','Week 14 recaps'],['mickey','Mickey of the Week'],['superlatives','Season superlatives'],['predictions','Bracket predictions'],['standings','Final standings']];
 const stories = [
  {game:1, title:'A Little short', lead:'Chuba Hubbard hung 41.50 on the No. 1 seed. Matthew Golden answered with 25.40 on Sunday night. That left Cam Little needing 8.29 on Monday to steal it for Anudeep. He got seven. Pranav P takes the closest game of the season, and the top seed gets a bye to think about a possible rematch.', replay:'Sione Vaki gave Anudeep 6.40. You know it’s been a long weekend for your running back when the kicker outscores him and takes the blame.'},
  {game:4, title:'Table for two at Olave Garden', lead:'Jameson Williams scored 33.50 for Abhiram. Roshik needed 28.46 just to get level Sunday night. Josh Jacobs and Christian Watson gave him 34.90. Monday brought matching 9.20s from Chris Boswell and Pat Freiermuth. Roshik wins by 6.44, and somewhere Ankith is picking up the check.', replay:'Audric Estime brought 0.80 to the table. That’s one breadstick, and he’d already taken a bite.'},
@@ -89,9 +89,18 @@ export default function Week14FinaleNewsletter(){
     <h4>{title}</h4><p>{body}</p>
    </article>)}</div>
   </section>
-  <section className="week-one-section" id="playoff-matchups">
-   <SectionHeading tag="02 / Week 15 opening round" title="Playoff matchup previews" />
+  <section className="week-one-section" id="week15-matchups">
+   <SectionHeading tag="02 / Opening round" title="Week 15 matchup previews" />
+   <section id="playoff-matchups">
+   <h3 className="finale-award-subtitle">Playoffs</h3>
    <div className="week-one-previews">{playoffMatchups.map(([name,title,body])=><article className="week-one-preview" key={name}><p className="week-one-kicker">{name}</p><h3>{title}</h3><p>{body}</p></article>)}</div>
+   </section>
+  <section id="toilet-bowl">
+   <h3 className="finale-award-subtitle">Toilet Bowl</h3>
+   <p className="week-one-lead">Abhiram spent Monday night chasing a playoff spot. Now he gets a crack at the man who beat him by 24.16 in October. Meanwhile, Taaha scored more this season than two playoff teams and has a week off to sit with that information.</p>
+   <ToiletMatchCards/>
+   <div className="finale-bye"><strong>On bye:</strong> Sahit and Taaha.</div>
+  </section>
   </section>
   <section className="week-one-section" id="recaps">
    <SectionHeading tag="03 / Six finals" title="Roll the tape." />
@@ -115,18 +124,12 @@ export default function Week14FinaleNewsletter(){
    </React.Fragment>)}
    <p className="finale-method">Awards cover Weeks 1–14, the full regular season.</p>
   </section>
-  <section className="week-one-section" id="toilet-bowl">
-   <SectionHeading tag="06 / Pull up a seat" title="The Toilet Bowl" />
-   <p className="week-one-lead">Abhiram spent Monday night chasing a playoff spot. Now he gets a crack at the man who beat him by 24.16 in October. Meanwhile, Taaha scored more this season than two playoff teams and has a week off to sit with that information.</p>
-   <ToiletMatchCards/>
-   <div className="finale-bye"><strong>On bye:</strong> Sahit and Taaha.</div>
-  </section>
   <section className="week-one-section" id="predictions">
-   <SectionHeading tag="07 / The booth’s picks" title="Amberwood AI’s Prediction" />
+   <SectionHeading tag="06 / The booth’s picks" title="Amberwood AI’s Prediction" />
    <div className="finale-grid"><Forecast name="Championship bracket" rounds={playoffPicks}/><Forecast name="Toilet Bowl bracket" rounds={toiletPicks}/></div>
   </section>
   <section className="week-one-section" id="standings">
-   <SectionHeading tag="08 / The final board" title="Final standings &amp; seeds" />
+   <SectionHeading tag="07 / The final board" title="Final standings &amp; seeds" />
    <ol className="finale-standings">{issue.standings.map((t,i)=><li className={i===5?'finale-wild':undefined} key={t.id}><span className="finale-place">{i+1}</span><div><strong>{t.manager}</strong><small>{i<2?'Playoff bye':i===5?'Points wild card':i<5?'Playoffs':i>9?'Toilet Bowl bye':'Toilet Bowl'}</small></div><strong>{record(t.id)}</strong><span>{n(t.pf)} <small>PF</small></span></li>)}</ol>
   </section>
   <aside className="finale-signoff"><p className="week-one-kicker">One last call from the booth</p><p>Eighty-four games in the books. The last time Ankith and Pranav P met, Ankith won by 33.40. Thursday night, Christian McCaffrey gets the ball and the scoreboard says 0–0. See you then, Amberwood.</p></aside>
