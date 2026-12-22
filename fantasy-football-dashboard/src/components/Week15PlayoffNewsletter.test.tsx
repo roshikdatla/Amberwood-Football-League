@@ -61,3 +61,12 @@ test('recap cards use the prior edition scorecard with team names, managers, fin
   expect(card.querySelector('audio')).not.toBeNull();
  });
 });
+
+test('cover is a standalone full-width image without accompanying text or audio',()=>{
+ const {container}=render(<Week15PlayoffNewsletter/>);
+ const cover=container.querySelector('.w15-cover')!;
+ expect(cover.tagName).toBe('FIGURE');
+ expect(cover.textContent).toBe('');
+ expect(cover.children).toHaveLength(1);
+ expect(cover.querySelector('img')?.getAttribute('src')).toBe('/week15-recap-cover.png');
+});
