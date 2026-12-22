@@ -41,3 +41,22 @@ test('one ElevenLabs call per game, with transcripts, no outbound video links or
  Object.defineProperty(players[0],'pause',{value:pause});fireEvent.play(players[1]);expect(pause).toHaveBeenCalledTimes(1);
  expect(screen.getByRole('button',{name:'Play the T-Mac opening call'})).toBeTruthy();
 });
+
+test('recap cards use the prior edition scorecard with team names, managers, final scores and winner highlight',()=>{
+ const {container}=render(<Week15PlayoffNewsletter/>);
+ const cards=Array.from(container.querySelectorAll('#recaps .w15-game.week-one-recap'));
+ expect(cards).toHaveLength(4);
+ const expected=[['Jeanty Morgan Chase & Co.','Super O-Marion Bro'],['Olave Garden','J J the Jet Plane'],['The Buckster Bo Shough','Zero Dark Purdy'],['GarVeen','Cookin Sutton Biryani']];
+ cards.forEach((card,i)=>{
+  const game=issue.games[i];
+  const score=card.querySelector('.week-one-scoreboard');
+  expect(card.querySelector('.week-one-card-meta b')?.textContent).toBe('Final');
+  expect(Array.from(score!.querySelectorAll('strong')).map(n=>n.textContent)).toEqual(expected[i]);
+  expect(Array.from(score!.querySelectorAll('span')).map(n=>n.textContent)).toEqual([game.left,game.right]);
+  expect(Array.from(score!.querySelectorAll('b')).map(n=>n.textContent)).toEqual([game.leftScore.toFixed(2),game.rightScore.toFixed(2)]);
+  expect(score!.querySelectorAll('.week-one-winner')).toHaveLength(1);
+  expect(score!.querySelector('.week-one-winner b')?.textContent).toBe(Math.max(game.leftScore,game.rightScore).toFixed(2));
+  expect(card.querySelector('.week-one-recap-summary')?.textContent?.length).toBeGreaterThan(100);
+  expect(card.querySelector('audio')).not.toBeNull();
+ });
+});
