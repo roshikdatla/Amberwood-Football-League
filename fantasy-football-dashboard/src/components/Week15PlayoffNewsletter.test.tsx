@@ -34,12 +34,13 @@ test('one ElevenLabs call per game, with transcripts, no outbound video links or
   expect(players[i].controls).toBe(true);expect(players[i].autoplay).toBe(false);expect(players[i].preload).toBe('none');
  }
  expect(container.querySelector('video')).toBeNull();expect(screen.getAllByText(/Narrated with ElevenLabs/)).toHaveLength(4);
- const button=screen.getByRole('button',{name:'Play the T-Mac opening call'});expect(button.getAttribute('aria-controls')).toBe(players[0].id);
- const play=jest.fn().mockResolvedValue(undefined);Object.defineProperty(players[0],'play',{value:play});fireEvent.click(button);expect(play).toHaveBeenCalledTimes(1);
- fireEvent.play(players[0]);expect(screen.getByRole('button',{name:'Pause the T-Mac call'})).toBeTruthy();
+ expect(container.querySelector('.w15-cover audio')).toBeNull();
+ expect(container.querySelector('.w15-cover button')).toBeNull();
+ expect(container.querySelector('.w15-opening-audio')).toBeNull();
+ expect(container.querySelectorAll('audio')).toHaveLength(4);
+ fireEvent.play(players[0]);
  const pause=jest.fn();Object.defineProperty(players[0],'paused',{get:()=>false});
  Object.defineProperty(players[0],'pause',{value:pause});fireEvent.play(players[1]);expect(pause).toHaveBeenCalledTimes(1);
- expect(screen.getByRole('button',{name:'Play the T-Mac opening call'})).toBeTruthy();
 });
 
 test('recap cards use the prior edition scorecard with team names, managers, final scores and winner highlight',()=>{
