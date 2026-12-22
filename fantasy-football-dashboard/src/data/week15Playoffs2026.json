@@ -1,0 +1,365 @@
+{
+  "games": [
+    {
+      "left": "Ankith",
+      "right": "Pranav P",
+      "leftScore": 178.44,
+      "rightScore": 151.78,
+      "timeline": [
+        {
+          "window": "Thu night",
+          "a": 0,
+          "b": 49.8
+        },
+        {
+          "window": "Sat night",
+          "a": 32.54,
+          "b": 49.8
+        },
+        {
+          "window": "Sun early",
+          "a": 128.04,
+          "b": 143.28
+        },
+        {
+          "window": "Sun late",
+          "a": 160.44,
+          "b": 151.78
+        },
+        {
+          "window": "Mon night",
+          "a": 178.44,
+          "b": 151.78
+        }
+      ]
+    },
+    {
+      "left": "Roshik",
+      "right": "Sahil",
+      "leftScore": 145.28,
+      "rightScore": 120.34,
+      "timeline": [
+        {
+          "window": "Sat afternoon",
+          "a": 0,
+          "b": 7.7
+        },
+        {
+          "window": "Sun early",
+          "a": 69.5,
+          "b": 35.0
+        },
+        {
+          "window": "Sun late",
+          "a": 117.2,
+          "b": 100.94
+        },
+        {
+          "window": "Sun night",
+          "a": 145.28,
+          "b": 120.34
+        }
+      ]
+    },
+    {
+      "left": "Abhiram",
+      "right": "Abhishek",
+      "leftScore": 107.24,
+      "rightScore": 105.38,
+      "timeline": [
+        {
+          "window": "Thu night",
+          "a": 0,
+          "b": 43.48
+        },
+        {
+          "window": "Sat night",
+          "a": 0,
+          "b": 60.68
+        },
+        {
+          "window": "Sun early",
+          "a": 51.1,
+          "b": 83.98
+        },
+        {
+          "window": "Sun late",
+          "a": 93.44,
+          "b": 83.98
+        },
+        {
+          "window": "Sun night",
+          "a": 107.24,
+          "b": 97.18
+        },
+        {
+          "window": "Mon night",
+          "a": 107.24,
+          "b": 105.38
+        }
+      ]
+    },
+    {
+      "left": "Gary & Naveen",
+      "right": "Aditya",
+      "leftScore": 148.74,
+      "rightScore": 125.9,
+      "timeline": [
+        {
+          "window": "Sat night",
+          "a": 65.44,
+          "b": 26.4
+        },
+        {
+          "window": "Sun early",
+          "a": 93.34,
+          "b": 73.6
+        },
+        {
+          "window": "Sun late",
+          "a": 118.74,
+          "b": 116.0
+        },
+        {
+          "window": "Sun night",
+          "a": 148.74,
+          "b": 125.9
+        }
+      ]
+    }
+  ],
+  "byes": [
+    {
+      "name": "Anudeep",
+      "score": 139.58,
+      "positions": [
+        {
+          "name": "Joe Burrow",
+          "slot": "QB",
+          "score": 16.18
+        },
+        {
+          "name": "Jahmyr Gibbs",
+          "slot": "RB",
+          "score": 33.7
+        },
+        {
+          "name": "Sean Tucker",
+          "slot": "RB",
+          "score": 21.3
+        },
+        {
+          "name": "Matthew Golden",
+          "slot": "WR",
+          "score": 8.4
+        },
+        {
+          "name": "Carnell Tate",
+          "slot": "WR",
+          "score": 5.1
+        },
+        {
+          "name": "T.J. Hockenson",
+          "slot": "TE",
+          "score": 15.2
+        },
+        {
+          "name": "Braelon Allen",
+          "slot": "FLEX",
+          "score": 20.6
+        },
+        {
+          "name": "Travis Kelce",
+          "slot": "FLEX",
+          "score": 11.2
+        },
+        {
+          "name": "Cam Little",
+          "slot": "K",
+          "score": 9.9
+        },
+        {
+          "name": "CIN D/ST",
+          "slot": "DEF",
+          "score": -2.0
+        }
+      ],
+      "wins": 6,
+      "activeWins": 4
+    },
+    {
+      "name": "Pranav J",
+      "score": 149.4,
+      "positions": [
+        {
+          "name": "Jordan Love",
+          "slot": "QB",
+          "score": 27.3
+        },
+        {
+          "name": "Cam Skattebo",
+          "slot": "RB",
+          "score": 21.2
+        },
+        {
+          "name": "Tony Pollard",
+          "slot": "RB",
+          "score": 19.8
+        },
+        {
+          "name": "DeVonta Smith",
+          "slot": "WR",
+          "score": 21.4
+        },
+        {
+          "name": "Xavier Hutchinson",
+          "slot": "WR",
+          "score": 6.4
+        },
+        {
+          "name": "Cade Otton",
+          "slot": "TE",
+          "score": 5.2
+        },
+        {
+          "name": "Jonah Coleman",
+          "slot": "FLEX",
+          "score": 18.2
+        },
+        {
+          "name": "D'Andre Swift",
+          "slot": "FLEX",
+          "score": 16.5
+        },
+        {
+          "name": "Ka'imi Fairbairn",
+          "slot": "K",
+          "score": 5.9
+        },
+        {
+          "name": "SEA D/ST",
+          "slot": "DEF",
+          "score": 7.5
+        }
+      ],
+      "wins": 9,
+      "activeWins": 6
+    },
+    {
+      "name": "Taaha",
+      "score": 131.58,
+      "positions": [
+        {
+          "name": "Baker Mayfield",
+          "slot": "QB",
+          "score": 3.88
+        },
+        {
+          "name": "Kenneth Walker III",
+          "slot": "RB",
+          "score": 26.8
+        },
+        {
+          "name": "Kyren Williams",
+          "slot": "RB",
+          "score": 13.9
+        },
+        {
+          "name": "Luther Burden III",
+          "slot": "WR",
+          "score": 21.2
+        },
+        {
+          "name": "Jaxon Smith-Njigba",
+          "slot": "WR",
+          "score": 17.5
+        },
+        {
+          "name": "Tommy Tremble",
+          "slot": "TE",
+          "score": 17.0
+        },
+        {
+          "name": "Emanuel Wilson",
+          "slot": "FLEX",
+          "score": 10.6
+        },
+        {
+          "name": "Deebo Samuel Sr.",
+          "slot": "FLEX",
+          "score": 9.5
+        },
+        {
+          "name": "Tyler Bass",
+          "slot": "K",
+          "score": 7.2
+        },
+        {
+          "name": "CHI D/ST",
+          "slot": "DEF",
+          "score": 4.0
+        }
+      ],
+      "wins": 5,
+      "activeWins": 4
+    },
+    {
+      "name": "Sahit",
+      "score": 125.6,
+      "positions": [
+        {
+          "name": "Anthony Richardson Sr.",
+          "slot": "QB",
+          "score": 15.4
+        },
+        {
+          "name": "Bhayshul Tuten",
+          "slot": "RB",
+          "score": 13.9
+        },
+        {
+          "name": "Dylan Sampson",
+          "slot": "RB",
+          "score": 8.2
+        },
+        {
+          "name": "Khalil Shakir",
+          "slot": "WR",
+          "score": 27.0
+        },
+        {
+          "name": "Konata Mumpfield",
+          "slot": "WR",
+          "score": 16.9
+        },
+        {
+          "name": "Gunnar Helm",
+          "slot": "TE",
+          "score": 15.6
+        },
+        {
+          "name": "Quentin Johnston",
+          "slot": "FLEX",
+          "score": 12.2
+        },
+        {
+          "name": "Jaylen Waddle",
+          "slot": "FLEX",
+          "score": 10.4
+        },
+        {
+          "name": "Spencer Shrader",
+          "slot": "K",
+          "score": 2.0
+        },
+        {
+          "name": "HOU D/ST",
+          "slot": "DEF",
+          "score": 4.0
+        }
+      ],
+      "wins": 3,
+      "activeWins": 3
+    }
+  ]
+}

@@ -45,10 +45,11 @@ test('trade ledger balances across deals and teams', () => {
   ledger.trades.forEach(t=>expect(t.sides.reduce((n,s)=>n+s.net,0)).toBeCloseTo(0,2));
 });
 
-test('finale is first in the archive and Weeks 12 and 13 remain available', () => {
+test('opening playoff issue leads the archive and previous editions remain available', () => {
   const {container}=render(<CurrentSeasonNewsletterCollection />);
-  expect(activeSeason.latestNewsletterPath).toBe('/newsletters/week14-recap');
-  expect(container.querySelector('.newsletter-card a')).toHaveAttribute('href','/newsletters/week14-recap');
+  expect(activeSeason.latestNewsletterPath).toBe('/newsletters/week15-recap');
+  expect(container.querySelector('.newsletter-card a')).toHaveAttribute('href','/newsletters/week15-recap');
+  expect(container.querySelector('a[href="/newsletters/week14-recap"]')).toBeInTheDocument();
   expect(container.querySelector('a[href="/newsletters/week13-recap"]')).toBeInTheDocument();
   expect(container.querySelector('a[href="/newsletters/week12-recap"]')).toBeInTheDocument();
 });

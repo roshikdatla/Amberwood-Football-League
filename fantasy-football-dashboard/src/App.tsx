@@ -11,6 +11,7 @@ import Week3RecapNewsletter from './components/Week3RecapNewsletter';
 import Week7RecapNewsletter from './components/Week7RecapNewsletter';
 import Week8RecapNewsletter from './components/Week8RecapNewsletter';
 import Week10RecapNewsletter from './components/Week10RecapNewsletter';
+import Week15PlayoffNewsletter from './components/Week15PlayoffNewsletter';
 import Week14FinaleNewsletter from './components/Week14FinaleNewsletter';
 import Week13RecapNewsletter from './components/Week13RecapNewsletter';
 import Week12RecapNewsletter from './components/Week12RecapNewsletter';
@@ -63,6 +64,7 @@ function AppContent() {
         <Route path="/newsletters/week2-recap" element={<Week2RecapNewsletter />} />
         <Route path="/newsletters/week3-recap" element={<Week3RecapNewsletter />} />
         <Route path="/newsletters/week10-recap" element={<Week10RecapNewsletter />} />
+        <Route path="/newsletters/week15-recap" element={<Week15PlayoffNewsletter />} />
         <Route path="/newsletters/week14-recap" element={<Week14FinaleNewsletter />} />
         <Route path="/newsletters/week13-recap" element={<Week13RecapNewsletter />} />
         <Route path="/newsletters/week12-recap" element={<Week12RecapNewsletter />} />
