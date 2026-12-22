@@ -131,7 +131,7 @@
   "byes": [
     {
       "name": "Anudeep",
-      "score": 139.58,
+      "score": 100.88,
       "positions": [
         {
           "name": "Joe Burrow",
@@ -144,9 +144,14 @@
           "score": 33.7
         },
         {
-          "name": "Sean Tucker",
+          "name": "Javonte Williams",
           "slot": "RB",
-          "score": 21.3
+          "score": 9.8
+        },
+        {
+          "name": "Drake London",
+          "slot": "WR",
+          "score": 0.0
         },
         {
           "name": "Matthew Golden",
@@ -154,24 +159,19 @@
           "score": 8.4
         },
         {
+          "name": "Travis Kelce",
+          "slot": "TE",
+          "score": 11.2
+        },
+        {
           "name": "Carnell Tate",
-          "slot": "WR",
+          "slot": "FLEX",
           "score": 5.1
         },
         {
-          "name": "T.J. Hockenson",
-          "slot": "TE",
-          "score": 15.2
-        },
-        {
-          "name": "Braelon Allen",
+          "name": "Omarion Hampton",
           "slot": "FLEX",
-          "score": 20.6
-        },
-        {
-          "name": "Travis Kelce",
-          "slot": "FLEX",
-          "score": 11.2
+          "score": 8.6
         },
         {
           "name": "Cam Little",
@@ -184,12 +184,12 @@
           "score": -2.0
         }
       ],
-      "wins": 6,
-      "activeWins": 4
+      "wins": 0,
+      "activeWins": 0
     },
     {
       "name": "Pranav J",
-      "score": 149.4,
+      "score": 147.1,
       "positions": [
         {
           "name": "Jordan Love",
@@ -197,14 +197,19 @@
           "score": 27.3
         },
         {
-          "name": "Cam Skattebo",
-          "slot": "RB",
-          "score": 21.2
-        },
-        {
           "name": "Tony Pollard",
           "slot": "RB",
           "score": 19.8
+        },
+        {
+          "name": "Jonah Coleman",
+          "slot": "RB",
+          "score": 18.2
+        },
+        {
+          "name": "CeeDee Lamb",
+          "slot": "WR",
+          "score": 4.1
         },
         {
           "name": "DeVonta Smith",
@@ -212,24 +217,19 @@
           "score": 21.4
         },
         {
-          "name": "Xavier Hutchinson",
-          "slot": "WR",
-          "score": 6.4
-        },
-        {
           "name": "Cade Otton",
           "slot": "TE",
           "score": 5.2
         },
         {
-          "name": "Jonah Coleman",
-          "slot": "FLEX",
-          "score": 18.2
-        },
-        {
           "name": "D'Andre Swift",
           "slot": "FLEX",
           "score": 16.5
+        },
+        {
+          "name": "Cam Skattebo",
+          "slot": "FLEX",
+          "score": 21.2
         },
         {
           "name": "Ka'imi Fairbairn",
@@ -242,12 +242,12 @@
           "score": 7.5
         }
       ],
-      "wins": 9,
-      "activeWins": 6
+      "wins": 8,
+      "activeWins": 5
     },
     {
       "name": "Taaha",
-      "score": 131.58,
+      "score": 115.28,
       "positions": [
         {
           "name": "Baker Mayfield",
@@ -265,14 +265,14 @@
           "score": 13.9
         },
         {
-          "name": "Luther Burden III",
-          "slot": "WR",
-          "score": 21.2
-        },
-        {
           "name": "Jaxon Smith-Njigba",
           "slot": "WR",
           "score": 17.5
+        },
+        {
+          "name": "Luther Burden III",
+          "slot": "WR",
+          "score": 21.2
         },
         {
           "name": "Tommy Tremble",
@@ -280,14 +280,14 @@
           "score": 17.0
         },
         {
-          "name": "Emanuel Wilson",
+          "name": "Jordan Mason",
           "slot": "FLEX",
-          "score": 10.6
+          "score": 3.8
         },
         {
-          "name": "Deebo Samuel Sr.",
+          "name": "Jakobi Meyers",
           "slot": "FLEX",
-          "score": 9.5
+          "score": 0.0
         },
         {
           "name": "Tyler Bass",
@@ -300,12 +300,12 @@
           "score": 4.0
         }
       ],
-      "wins": 5,
-      "activeWins": 4
+      "wins": 4,
+      "activeWins": 2
     },
     {
       "name": "Sahit",
-      "score": 125.6,
+      "score": 111.2,
       "positions": [
         {
           "name": "Anthony Richardson Sr.",
@@ -313,9 +313,9 @@
           "score": 15.4
         },
         {
-          "name": "Bhayshul Tuten",
+          "name": "Saquon Barkley",
           "slot": "RB",
-          "score": 13.9
+          "score": 7.6
         },
         {
           "name": "Dylan Sampson",
@@ -328,9 +328,9 @@
           "score": 27.0
         },
         {
-          "name": "Konata Mumpfield",
+          "name": "Jaylen Waddle",
           "slot": "WR",
-          "score": 16.9
+          "score": 10.4
         },
         {
           "name": "Gunnar Helm",
@@ -338,14 +338,14 @@
           "score": 15.6
         },
         {
-          "name": "Quentin Johnston",
+          "name": "Konata Mumpfield",
           "slot": "FLEX",
-          "score": 12.2
+          "score": 16.9
         },
         {
-          "name": "Jaylen Waddle",
+          "name": "Emeka Egbuka",
           "slot": "FLEX",
-          "score": 10.4
+          "score": 4.1
         },
         {
           "name": "Spencer Shrader",
@@ -359,7 +359,7 @@
         }
       ],
       "wins": 3,
-      "activeWins": 3
+      "activeWins": 2
     }
   ]
 }

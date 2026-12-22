@@ -2,7 +2,7 @@ import React from 'react';
 import { activeSeason } from '../config/seasons';
 
 const currentSeasonNewsletters = [
-  { slug: 'week15-recap', title: 'Week 15 Playoffs: Same Opponent. Same Result.', date: 'December 22, 2026', description: 'Two season sweeps, a first pick on the line, the bye-week scorecards and every Week 16 call', status: 'Read Now' },
+  { slug: 'week15-recap', title: 'Week 15 Playoffs: Same Opponent. Same Result.', date: 'December 22, 2026', description: 'T-Mac on the mic, two season sweeps, the likely bye-week lineups, all 12 playoff histories and the Week 16 picks', status: 'Read Now' },
   { slug: 'week14-recap', title: 'Week 14 Finale: The Clock Hit Zero. The Lights Got Brighter.', date: 'December 15, 2026', description: 'Six final scores, the playoff field, the Amberwoods season awards, and both bracket predictions', status: 'Read Now' },
   { slug: 'week13-recap', title: 'Week 13 Recap: Fifty on Monday. One Week to Go.', date: 'December 8, 2026', description: 'Six recaps, the 12-team rooting guide, final standings picks, and Hammer vs. Nail', status: 'Read Now' },
   { slug: 'week12-recap', title: 'Week 12 Final Recap: Gibbs Carved. Chuba Nearly Stole the Show.', date: 'December 1, 2026', description: 'Six final scores, Mickey of the Week, and the playoff and Toilet Bowl races with two weeks to go', status: 'Read Now' },

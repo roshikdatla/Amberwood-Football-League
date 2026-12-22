@@ -1,0 +1,89 @@
+{
+  "method": "Verified Sleeper history: 2022 through Week 15 of 2026. Only games on the path to the title count. Byes, placement games and the Toilet Bowl do not. *2026 run still alive. Gary & Naveen’s franchise record includes Gary’s seasons before Naveen joined.",
+  "teams": [
+    {
+      "id": 1,
+      "name": "Anudeep",
+      "record": "3–2",
+      "best": "Champion (2023)",
+      "line": "Seven 150-point weeks in 14 weeks, plus a 212.44. The top seed earned his week off. His receivers just made him awfully glad he took it."
+    },
+    {
+      "id": 12,
+      "name": "Pranav J",
+      "record": "1–2",
+      "best": "Runner-up (2025)",
+      "line": "Nine weeks north of 140. Everybody remembers CeeDee. Nobody volunteers to tackle the fourth running back."
+    },
+    {
+      "id": 4,
+      "name": "Ankith",
+      "record": "1–2",
+      "best": "Semifinals (2024, 2026*)",
+      "line": "Three regular-season losses as the third-highest scorer. On Sunday he tried a new strategy: score 178.44 and let somebody else complain."
+    },
+    {
+      "id": 3,
+      "name": "Roshik",
+      "record": "1–2",
+      "best": "Semifinals (2026*)",
+      "line": "Five 150-point outings, plus four regular-season wins by ten or less. He can light up the scoreboard or make you stare at your phone till midnight."
+    },
+    {
+      "id": 7,
+      "name": "Pranav P",
+      "record": "1–2",
+      "best": "Semifinals (2025)",
+      "line": "Seven top-three scoring weeks. The opening round made eight, which is an outrageous way to get eliminated."
+    },
+    {
+      "id": 6,
+      "name": "Sahil",
+      "record": "3–1",
+      "best": "Champion (2025)",
+      "line": "That 219.32 in Week 10 is still the high-water mark of the regular season. Sadly, unused points do not roll over at Olave Garden."
+    },
+    {
+      "id": 11,
+      "name": "Gary & Naveen",
+      "record": "3–3",
+      "best": "Runner-up (2023, Gary)",
+      "line": "177.62 in Week 2, then 148.74 when the first pick came into view. The Allen–Moore connection has the kind of range that scares a favorite."
+    },
+    {
+      "id": 10,
+      "name": "Abhiram",
+      "record": "3–0",
+      "best": "Champion (2024)",
+      "line": "There’s a 176.66 game on the résumé and a 107.24 on the ticket to the first-pick game. Same manager. Very different weekends."
+    },
+    {
+      "id": 5,
+      "name": "Taaha",
+      "record": "0–0",
+      "best": "No playoff appearances",
+      "line": "Scored 186.04 in Week 3 and finished 4–10. Nobody in the bottom four had more regular-season points; nobody asked the schedule for a sequel."
+    },
+    {
+      "id": 9,
+      "name": "Aditya",
+      "record": "3–1",
+      "best": "Champion (2022)",
+      "line": "Three top-three finishes kept the ceiling in sight. Getting within 2.74 of GarVeen on Sunday was the season in miniature: dangerous, right up until the other team got the ball back."
+    },
+    {
+      "id": 8,
+      "name": "Sahit",
+      "record": "1–3",
+      "best": "Semifinals (2023, 2025)",
+      "line": "The season high was 149.06. Right now the most convincing argument to move him up the board is wearing Khalil Shakir’s jersey."
+    },
+    {
+      "id": 2,
+      "name": "Abhishek",
+      "record": "2–4",
+      "best": "Runner-up (2022)",
+      "line": "Never cracked the weekly top three in the regular season. Still got within one decent Rashee Rice route of playing for the top pick."
+    }
+  ]
+}
